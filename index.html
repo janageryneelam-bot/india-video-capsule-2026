@@ -152,6 +152,17 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
  .footer{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Booking and content submission */
+.booking-panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.booking-panel[hidden]{display:none!important}
+.booking-panel label{display:block;font-size:11px;font-weight:850;margin:12px 0 6px}
+.booking-panel input,.booking-panel select{width:100%;padding:12px;border:1px solid #e0d7ed;border-radius:11px;background:white;color:var(--ink)}
+.booking-panel .policy{padding:12px;border-radius:12px;background:#fff0f6;font-size:10px;line-height:1.65;color:#665875}
+.booking-panel .form-status{font-size:11px;line-height:1.6;color:var(--muted);margin-top:10px}
+.booking-panel .btn{margin-top:14px;width:100%}
+.booking-panel .field-hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px}
+
 </style>
 </head>
 
@@ -360,6 +371,154 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
   let renderLimit = INITIAL_SQUARES;
   let activeSquare = null;
   let dataLoaded = false;
+  let currentSubmissionId = null;
+  let currentSubmissionToken = null;
+  let paymentInProgress = false;
+
+  function setBookingStatus(message) {
+    modalNotice.textContent = message;
+  }
+
+  async function loadRazorpay() {
+    if (window.Razorpay) return true;
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  }
+
+  function showContentForm(deadline) {
+    const panel = document.getElementById("contentPanel");
+    panel.hidden = false;
+    document.querySelector(".modal-actions").style.display = "none";
+    modalNotice.textContent = "Payment verified. Complete your content submission within 8 hours.";
+    const deadlineText = deadline ? new Date(deadline).toLocaleString() : "within 8 hours of payment";
+    panel.innerHTML = `
+      <h4 style="margin:0 0 8px;font-size:17px">Your moment is next</h4>
+      <p style="font-size:11px;margin:0 0 12px">Submit your details by: <strong>${deadlineText}</strong></p>
+      <form id="memorySubmissionForm">
+        <label for="participantName">Your name</label>
+        <input id="participantName" name="participant_name" maxlength="120" required autocomplete="name">
+        <label for="participantEmail">Email address</label>
+        <input id="participantEmail" name="email" type="email" maxlength="254" required autocomplete="email">
+        <label for="submissionType">What would you like to submit?</label>
+        <select id="submissionType" name="submission_type" required>
+          <option value="video">Video</option>
+          <option value="link">Website / destination link</option>
+          <option value="both">Video + link</option>
+        </select>
+        <div id="videoField">
+          <label for="memoryVideo">Video (maximum 50 MB)</label>
+          <input id="memoryVideo" name="video" type="file" accept="video/mp4,video/webm,video/quicktime">
+          <div class="field-hint">Accepted formats: MP4, WebM or MOV. Keep the video to 5 seconds.</div>
+        </div>
+        <div id="linkField" hidden>
+          <label for="destinationUrl">Destination URL</label>
+          <input id="destinationUrl" name="destination_url" type="url" placeholder="https://example.com">
+        </div>
+        <div class="policy">
+          By submitting, you confirm your content follows the Digital Memory content guidelines. Your entry is published immediately after submission. Inappropriate or vulgar content may be removed later. No refund or replacement is provided for removed content. If you do not submit within 8 hours after payment, your square is released and no refund is provided.
+        </div>
+        <button class="btn btn-bright" id="submitMemoryButton" type="submit">Submit my memory</button>
+        <div class="form-status" id="submissionStatus" role="status"></div>
+      </form>`;
+    const typeSelect = document.getElementById("submissionType");
+    const videoField = document.getElementById("videoField");
+    const linkField = document.getElementById("linkField");
+    const videoInput = document.getElementById("memoryVideo");
+    const linkInput = document.getElementById("destinationUrl");
+    function updateFields() {
+      const type = typeSelect.value;
+      videoField.hidden = type === "link";
+      linkField.hidden = type === "video";
+      videoInput.required = type === "video" || type === "both";
+      linkInput.required = type === "link" || type === "both";
+    }
+    typeSelect.addEventListener("change", updateFields);
+    updateFields();
+    document.getElementById("memorySubmissionForm").addEventListener("submit", submitMemory);
+  }
+
+  async function submitMemory(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submitButton = document.getElementById("submitMemoryButton");
+    const status = document.getElementById("submissionStatus");
+    const name = form.elements.participant_name.value.trim();
+    const email = form.elements.email.value.trim();
+    const type = form.elements.submission_type.value;
+    const file = form.elements.video.files[0] || null;
+    const url = form.elements.destination_url.value.trim();
+    const needsVideo = type === "video" || type === "both";
+    const needsLink = type === "link" || type === "both";
+
+    if (!currentSubmissionId || !currentSubmissionToken) {
+      status.textContent = "Your secure submission session is missing. Please contact support before trying again.";
+      return;
+    }
+    if (needsVideo && !file) { status.textContent = "Please choose a video file."; return; }
+    if (needsLink && !url) { status.textContent = "Please enter your destination URL."; return; }
+    if (file && file.size > 50 * 1024 * 1024) { status.textContent = "Your video must be 50 MB or smaller."; return; }
+    if (file && !["video/mp4","video/webm","video/quicktime"].includes(file.type)) {
+      status.textContent = "Please upload an MP4, WebM or MOV video.";
+      return;
+    }
+    try {
+      submitButton.disabled = true;
+      status.textContent = "Preparing your submission…";
+      let videoPath = null;
+      if (needsVideo) {
+        const { data: uploadData, error: uploadError } = await supabaseClient.functions.invoke("submit-content", {
+          body: {
+            action: "create_upload",
+            submission_id: currentSubmissionId,
+            submission_token: currentSubmissionToken,
+            file_name: file.name,
+            mime_type: file.type,
+            file_size: file.size
+          }
+        });
+        if (uploadError) throw uploadError;
+        if (!uploadData || !uploadData.video_path || !uploadData.upload_token || !uploadData.bucket) {
+          throw new Error("The server did not return the video upload details.");
+        }
+        status.textContent = "Uploading your video…";
+        const { error: storageError } = await supabaseClient.storage
+          .from(uploadData.bucket)
+          .uploadToSignedUrl(uploadData.video_path, uploadData.upload_token, file);
+        if (storageError) throw storageError;
+        videoPath = uploadData.video_path;
+      }
+
+      status.textContent = "Publishing your memory…";
+      const { data, error } = await supabaseClient.functions.invoke("submit-content", {
+        body: {
+          action: "submit",
+          submission_id: currentSubmissionId,
+          submission_token: currentSubmissionToken,
+          participant_name: name,
+          email: email,
+          submission_type: type,
+          video_path: videoPath,
+          destination_url: needsLink ? url : null
+        }
+      });
+      if (error) throw error;
+      if (!data || data.success !== true) throw new Error(data?.error || "Submission could not be completed.");
+      status.textContent = "Your memory has been submitted and published. Thank you for being part of Digital Memory!";
+      submitButton.hidden = true;
+      currentSubmissionId = null;
+      currentSubmissionToken = null;
+      await loadPixels();
+    } catch (error) {
+      console.error("Digital Memory content submission error:", error);
+      status.textContent = error.message || "Something went wrong. Please try again.";
+      submitButton.disabled = false;
+    }
+  }
 
   function setupSupabase() {
     if (!window.supabase || !window.supabase.createClient) {
@@ -467,7 +626,7 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
       "This square is currently available. The one-time participation fee is ₹" +
       PRICE + ".";
     modalNotice.textContent =
-      "Booking and payment are not active yet. No payment will be taken.";
+      "₹199 one-time fee. Your square is held for 15 minutes while you pay. After payment, submit your content within 8 hours or the square is released with no refund. Your entry is published immediately after submission. Inappropriate content may be removed later; no refund or replacement is provided.";
     action.textContent = "Continue · ₹" + PRICE;
     action.disabled = false;
     modal.classList.add("open");
@@ -536,17 +695,92 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
       : "1,000-square collection";
   }
 
-  action.addEventListener("click", function () {
-    if (activeSquare === null) return;
-    modalNotice.textContent =
-      "Booking is not active yet. No payment has been taken.";
-    action.textContent = "Booking not active";
-    action.disabled = true;
+  action.addEventListener("click", async function () {
+    if (activeSquare === null || paymentInProgress) return;
+    const selectedSquare = activeSquare;
+    try {
+      paymentInProgress = true;
+      action.disabled = true;
+      action.textContent = "Starting booking…";
+      setBookingStatus("Reserving your square and creating your secure payment order…");
+      const { data: booking, error: bookingError } = await supabaseClient.functions.invoke("create-booking", {
+        body: { pixel_number: selectedSquare }
+      });
+      if (bookingError) throw bookingError;
+      if (!booking || booking.success !== true || !booking.order_id || !booking.submission_id || !booking.submission_token || !booking.key_id) {
+        throw new Error(booking?.error || "The booking service returned incomplete details.");
+      }
+      currentSubmissionId = booking.submission_id;
+      currentSubmissionToken = booking.submission_token;
+      const razorpayReady = await loadRazorpay();
+      if (!razorpayReady) throw new Error("Razorpay Checkout could not load. Please try again.");
+      const checkout = new window.Razorpay({
+        key: booking.key_id,
+        amount: booking.amount,
+        currency: booking.currency,
+        name: "Digital Memory",
+        description: "Participation fee · Square #" + selectedSquare,
+        order_id: booking.order_id,
+        handler: async function (paymentResponse) {
+          try {
+            setBookingStatus("Payment received. Verifying your payment securely…");
+            const { data: verification, error: verificationError } = await supabaseClient.functions.invoke("verify-payment", {
+              body: {
+                submission_id: booking.submission_id,
+                razorpay_order_id: paymentResponse.razorpay_order_id,
+                razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                razorpay_signature: paymentResponse.razorpay_signature
+              }
+            });
+            if (verificationError) throw verificationError;
+            if (!verification || verification.success !== true) {
+              throw new Error(verification?.error || "Payment verification could not be completed.");
+            }
+            showContentForm(verification.form_submission_expires_at);
+            await loadPixels();
+          } catch (verificationError) {
+            console.error("Digital Memory payment verification error:", verificationError);
+            setBookingStatus((verificationError.message || "Payment verification failed.") + " Please contact support with Razorpay payment ID: " + paymentResponse.razorpay_payment_id);
+            action.disabled = true;
+            action.textContent = "Payment verification needed";
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            paymentInProgress = false;
+            action.disabled = false;
+            action.textContent = "Continue · ₹" + PRICE;
+            setBookingStatus("Checkout was closed. The square may remain reserved for up to 15 minutes.");
+          }
+        },
+        theme: { color: "#7c5cff" }
+      });
+      checkout.on("payment.failed", function (response) {
+        setBookingStatus(response.error?.description || "Payment failed. Please try again.");
+        paymentInProgress = false;
+        action.disabled = false;
+        action.textContent = "Continue · ₹" + PRICE;
+      });
+      checkout.open();
+    } catch (error) {
+      console.error("Digital Memory booking error:", error);
+      setBookingStatus(error.message || "Could not start your booking. Please try again.");
+      action.disabled = false;
+      action.textContent = "Continue · ₹" + PRICE;
+      paymentInProgress = false;
+      currentSubmissionId = null;
+      currentSubmissionToken = null;
+    }
   });
 
   function closeModal() {
+    const contentPanel = document.getElementById("contentPanel");
+    if (!contentPanel.hidden && currentSubmissionId) {
+      setBookingStatus("Please complete your paid content submission before closing this window. Your 8-hour deadline is running.");
+      return;
+    }
     modal.classList.remove("open");
-    action.disabled = false;
+    if (contentPanel.hidden) paymentInProgress = false;
     activeSquare = null;
   }
 
