@@ -4,9 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#570018">
+<meta name="theme-color" content="#111111">
 <meta name="description" content="Digital Memory — Your story. Your space. Your memory.">
 <title>Digital Memory | Your Story. Your Space.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -239,6 +242,119 @@ body{background:#570018;color:#FFF0DF}
 .booking-panel .policy{background:#F9D9C4;color:#633342}
 .booking-panel .form-status,.booking-panel .field-hint{color:#79505A}
 
+
+/* DIGITAL MEMORY — VIBRANT MOSAIC EDITION */
+:root{
+  --ink:#111111;
+  --muted:#51515A;
+  --paper:#FAF9F5;
+  --pink:#FF176B;
+  --orange:#FF6A00;
+  --yellow:#FFD400;
+  --purple:#7B2CFF;
+  --blue:#168BFF;
+  --teal:#00D5D8;
+  --line:rgba(17,17,17,.16);
+  --shadow:0 18px 48px rgba(0,0,0,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+button,input,select{font-family:'DM Sans',Arial,sans-serif}
+.nav{width:100%;max-width:none;margin:0;padding:18px max(20px,calc((100% - 1200px)/2));background:#111;color:#fff}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
+.brand small{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.22em;color:#e9e9e9}
+.navlinks{font-family:'DM Sans',sans-serif;color:#f4f4f4;font-weight:800}
+.navlinks a:hover{color:var(--yellow)}
+.btn,.pill{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;letter-spacing:-.01em}
+.btn{background:#111;color:#fff}
+.btn-bright{background:linear-gradient(100deg,#FF176B,#FF6A00);color:#fff;box-shadow:0 8px 20px rgba(255,23,107,.2)}
+.pill{background:#fff;border:1.5px solid #111;color:#111}
+.hero{padding:44px 0 54px;gap:32px}
+.eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.18em}
+.eyebrow:before{background:linear-gradient(90deg,#FF176B,#FFD400)}
+h1,.section-head h2,.section-title,.cta h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.065em}
+h1{font-size:clamp(48px,6.3vw,82px);line-height:.91}
+.gradient{background:linear-gradient(100deg,#FF176B 0%,#FF6A00 60%,#E9A900 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.035em}
+.hero-copy,.section-head p,.history p,.cta p{font-family:'DM Sans',sans-serif;color:#45454B;line-height:1.75}
+.hero-points{font-family:'DM Sans',sans-serif;color:#333;font-weight:800}
+.dot{background:#FF176B}
+/* Dense, colourful tile texture behind the hero collage */
+.hero-art{border:7px solid #111;border-radius:4px;min-height:440px;background-color:#111;background-image:repeating-conic-gradient(from 0deg,#FF176B 0% 25%,#FFD400 0% 50%,#00D5D8 0% 75%,#00D64B 0% 100%);background-size:64px 64px;box-shadow:0 18px 42px rgba(0,0,0,.18)}
+.hero-art:before{width:100%;height:100%;inset:0;border-radius:0;background:linear-gradient(135deg,rgba(0,0,0,.08),rgba(0,0,0,.32));filter:none}
+.hero-art:after{width:160px;height:160px;left:auto;right:8%;bottom:8%;background:#FF6A00aa;filter:blur(8px)}
+.art-label{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-style:normal;color:#111;background:#fff;padding:7px 10px;border:2px solid #111;box-shadow:4px 4px 0 #FFD400}
+.art-tile{border:4px solid #111;border-radius:3px;box-shadow:6px 7px 0 rgba(0,0,0,.35);font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+.art-tile:nth-of-type(1){--a:#FF176B;--b:#7B2CFF}
+.art-tile:nth-of-type(2){--a:#FFD400;--b:#FF6A00}
+.art-tile:nth-of-type(3){--a:#00D5D8;--b:#168BFF}
+.art-tile:nth-of-type(4){--a:#00D64B;--b:#00A77A}
+.art-tile:nth-of-type(5){--a:#FF6A00;--b:#FF176B}
+.section{padding:68px 0}
+.mosaic-section{background:#F1F0EA;border-block:2px solid #111}
+.grid-shell{background:#fff;border:2px solid #111;border-radius:4px;box-shadow:8px 8px 0 #111;padding:22px}
+.grid-top h3,.how-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em}
+.grid-top p,.counter span,.grid-bottom,.legend{font-family:'DM Sans',sans-serif;color:#555}
+.counter strong{font-family:'Bricolage Grotesque',sans-serif;color:#FF176B;font-size:25px}
+.progress{background:#dedede;border-radius:2px;height:10px}
+.progress span{background:linear-gradient(90deg,#FF176B,#FF6A00,#FFD400);border-radius:2px}
+.controls input,.controls select{font-family:'DM Sans',sans-serif;border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
+.grid-viewport{background:#111;border:2px solid #111;border-radius:3px;padding:9px}
+.capsule-grid{gap:3px}
+.square{border:1.5px solid #111;border-radius:2px;background:#fff;box-shadow:1px 1px 0 rgba(0,0,0,.16)}
+.square.art-pink{background:linear-gradient(135deg,#FF176B,#FF5C9A)}
+.square.art-orange{background:linear-gradient(135deg,#FFD400,#FF6A00)}
+.square.art-purple{background:linear-gradient(135deg,#A56BFF,#6726E8)}
+.square.art-blue{background:linear-gradient(135deg,#39C6FF,#168BFF)}
+.square.art-teal{background:linear-gradient(135deg,#42F2D2,#00A77A)}
+.square.art-saffron{background:linear-gradient(135deg,#FF9B35,#F04438)}
+.square.art-ivory{background:linear-gradient(135deg,#FFF2B8,#FFB6D0)}
+.square.occupied,.square.reserved{background:repeating-linear-gradient(135deg,#343434 0 4px,#171717 4px 8px)!important;border:1.5px solid #fff;cursor:not-allowed}
+.square:hover,.square:focus-visible{outline:3px solid #FFD400;outline-offset:1px;transform:scale(1.4)}
+.grid-bottom{color:#444}
+.how-grid{gap:12px}
+.how-card{background:#fff!important;color:#111;border:2px solid #111;border-radius:4px;box-shadow:4px 4px 0 #111}
+.how-card:nth-child(1) .step-number{background:#FF176B;color:#fff}
+.how-card:nth-child(2) .step-number{background:#FFD400;color:#111}
+.how-card:nth-child(3) .step-number{background:#00D5D8;color:#111}
+.how-card:nth-child(4) .step-number{background:#00D64B;color:#111}
+.step-number{border-radius:3px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.how-card p{color:#505057}
+.history{background:#111;color:#fff;border-top:3px solid #FFD400}
+.history .eyebrow{color:#FFD400}
+.history p{color:#ededed}
+.quote{font-family:'Bricolage Grotesque',sans-serif;font-style:italic;color:#FF6A9B}
+.cta{background:linear-gradient(110deg,#FF176B,#FF6A00 58%,#FFD400);color:#111}
+.cta .eyebrow{color:#111!important}
+.cta p{color:#222}
+.cta .btn{background:#111;color:#fff;border:2px solid #111}
+.footer{color:#555}
+.footer-links a:hover{color:#FF176B}
+.modal{background:rgba(0,0,0,.72)}
+.modal-card{background:#FAF9F5;color:#111;border:2px solid #111;border-radius:6px;box-shadow:10px 10px 0 rgba(0,0,0,.3)}
+.modal-card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.modal-card p,.notice{color:#555}
+.modal-kicker{font-family:'DM Sans',sans-serif;color:#FF176B;font-weight:800}
+.modal-close{background:#FFD400;color:#111;border-radius:3px}
+.booking-panel{border-color:#ddd}
+.booking-panel input,.booking-panel select{border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
+.booking-panel .policy{background:#FFF0D6;color:#333;border-left:4px solid #FF176B;border-radius:3px}
+.booking-panel .form-status,.booking-panel .field-hint{color:#555}
+@media(max-width:850px){
+ .nav{padding:16px 20px}
+ .hero{grid-template-columns:1fr}
+ .hero-art{min-height:360px}
+}
+@media(max-width:560px){
+ .nav{padding:14px 13px}
+ .brand{font-size:21px}
+ h1{font-size:clamp(43px,12vw,62px);line-height:.94}
+ .hero-art{min-height:310px}
+ .grid-shell{padding:12px;box-shadow:4px 4px 0 #111}
+ .capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
+ .square{border-width:1px}
+}
+
 </style>
 </head>
 
@@ -351,13 +467,13 @@ body{background:#570018;color:#FFF0DF}
    </article>
    <article class="how-card">
     <div class="step-number">03</div>
-    <h3>Review and approve</h3>
-    <p>Your submission is reviewed before it appears on the public wall.</p>
+    <h3>Go live instantly</h3>
+    <p>Your entry appears on the public wall immediately after submission. Content may be moderated later if it breaks the guidelines.</p>
    </article>
    <article class="how-card">
     <div class="step-number">04</div>
     <h3>Preserve your memory</h3>
-    <p>Your approved entry becomes part of the growing Digital Memory collection.</p>
+    <p>Your story becomes part of the growing Digital Memory collection.</p>
    </article>
   </div>
  </div>
@@ -403,6 +519,7 @@ body{background:#570018;color:#FFF0DF}
    <button class="btn btn-bright" id="squareAction" type="button">Continue · ₹199</button>
    <button class="pill" id="modalDismiss" type="button">Keep exploring</button>
   </div>
+  <div id="contentPanel" hidden></div>
   <p class="notice" id="modalNotice">The participation fee is shown for available squares.</p>
  </div>
 </div>
@@ -851,12 +968,16 @@ body{background:#570018;color:#FFF0DF}
 
   function closeModal() {
     const contentPanel = document.getElementById("contentPanel");
-    if (!contentPanel.hidden && currentSubmissionId) {
+    const contentFormIsActive = Boolean(contentPanel && !contentPanel.hidden);
+
+    // Keep the paid submission form open until the customer submits their content.
+    if (contentFormIsActive && currentSubmissionId) {
       setBookingStatus("Please complete your paid content submission before closing this window. Your 8-hour deadline is running.");
       return;
     }
+
     modal.classList.remove("open");
-    if (contentPanel.hidden) paymentInProgress = false;
+    if (!contentFormIsActive) paymentInProgress = false;
     activeSquare = null;
   }
 
