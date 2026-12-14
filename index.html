@@ -4,12 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#570018">
 <meta name="description" content="Digital Memory — Your story. Your space. Your memory.">
 <title>Digital Memory | Your Story. Your Space.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -167,194 +164,96 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
 .booking-panel .field-hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px}
 
 
-/* Digital Memory palette: Oxblood Red, Apricot Glow & Electric Cyan */
+/* DIGITAL MEMORY — CHALK WHITE, INK BLACK, PINK & ORANGE */
 :root{
-  --ink:#FFF0DF;
-  --muted:#E8BFA9;
-  --paper:#570018;
-  --pink:#FFB47D;
-  --orange:#FF9A68;
-  --yellow:#FFC18F;
-  --purple:#00E5E5;
-  --blue:#00CFE0;
-  --teal:#00E5E5;
-  --line:rgba(255,240,223,.22);
-  --shadow:0 18px 55px rgba(20,0,8,.35);
+  --ink:#111111; --muted:#55545A; --paper:#F7F6F2;
+  --pink:#F21863; --orange:#F36B32; --yellow:#F6C94B;
+  --purple:#7B2CFF; --blue:#168BFF; --teal:#00C8C8;
+  --line:rgba(17,17,17,.16); --shadow:0 14px 36px rgba(0,0,0,.10);
 }
-body{background:#570018;color:#FFF0DF}
-.navlinks{color:#F3CBB7}
-.navlinks a:hover{color:#00E5E5}
-.btn{background:#FFB47D;color:#470013}
-.btn-bright{background:linear-gradient(100deg,#FFB47D,#FF966B);color:#470013}
-.pill{background:#6A102A;border-color:rgba(255,240,223,.28);color:#FFF0DF}
-.eyebrow{color:#00E5E5}
-.eyebrow:before{background:linear-gradient(90deg,#00E5E5,#FFB47D)}
-.gradient{background:linear-gradient(100deg,#FFB47D 0%,#FFD0A8 55%,#00E5E5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-points{color:#F3CBB7}
-.dot{background:#00E5E5}
-.hero-art{background:linear-gradient(135deg,#7A1833,#A33D45 48%,#FFB47D);box-shadow:0 18px 55px rgba(10,0,5,.4)}
-.hero-art:before{background:#00E5E566}
-.hero-art:after{background:#FFB47D88}
-.art-label{color:#FFF0DF}
-.art-tile{border-color:#FFF0DF;box-shadow:0 18px 35px rgba(10,0,5,.4)}
-.art-tile:nth-of-type(1){--a:#7A1833;--b:#00BFCB}
-.art-tile:nth-of-type(2){--a:#FFB47D;--b:#C85B4C}
-.art-tile:nth-of-type(3){--a:#00E5E5;--b:#006C78}
-.art-tile:nth-of-type(4){--a:#FFB47D;--b:#A43A45}
-.art-tile:nth-of-type(5){--a:#8A1838;--b:#FFB47D}
-.mosaic-section{background:linear-gradient(135deg,#4B0015,#680D28 55%,#3F0B26);border-block:1px solid rgba(255,180,125,.28)}
-.grid-shell{border-color:rgba(255,180,125,.55);background:#FFE0C5;color:#4B0015;box-shadow:0 18px 55px rgba(10,0,5,.3)}
-.grid-shell .grid-top p,.grid-shell .counter span,.grid-shell .legend,.grid-shell .grid-bottom{color:#79505A}
-.counter strong{color:#8E1737}
-.progress{background:#E7BFA9}
-.progress span{background:linear-gradient(90deg,#00E5E5,#FFB47D)}
-.controls input,.controls select{border-color:#D9A995;background:#FFF7EF;color:#4B0015}
-.grid-viewport{background:#390010;border:1px solid rgba(255,180,125,.3)}
-.square{border:1px solid rgba(255,240,223,.8);background:#FFF0DF}
-.square:hover,.square:focus-visible{outline-color:#00E5E5}
-.square.art-pink,.square.art-blue,.square.art-teal{background:linear-gradient(135deg,#00E5E5,#00AAB8)}
-.square.art-orange,.square.art-saffron{background:linear-gradient(135deg,#FFD0A8,#FF9A68)}
-.square.art-purple{background:linear-gradient(135deg,#8D2342,#570018)}
-.square.art-ivory{background:linear-gradient(135deg,#FFF0DF,#FFB47D)}
-.square.occupied,.square.reserved{background:linear-gradient(135deg,#7A5360,#3A1826)!important;border-color:#C58D91}
-.how-card{background:#6B102A;border-color:rgba(255,180,125,.28);color:#FFF0DF}
-.how-card:nth-child(1){background:#76213A}
-.how-card:nth-child(2){background:#7B3B35}
-.how-card:nth-child(3){background:#5C1834}
-.how-card:nth-child(4){background:#174B53}
-.how-card p{color:#F0CDBD}
-.step-number{background:#FFB47D;color:#4B0015}
-.history{background:linear-gradient(120deg,#6D102B,#4B0015 55%,#174B53);}
-.history p{color:#F0CDBD}
-.quote{color:#FFB47D}
-.cta{background:linear-gradient(110deg,#00BFCB,#007D88 48%,#570018);color:#FFF0DF}
-.cta p{color:#FFF0DF}
-.cta .btn{background:#FFB47D;color:#470013}
-.footer{color:#E8BFA9}
-.footer-links a:hover{color:#00E5E5}
-.modal{background:rgba(25,0,9,.78)}
-.modal-card{background:#FFF0DF;color:#4B0015;box-shadow:0 30px 100px rgba(20,0,8,.6)}
-.modal-card p,.notice{color:#79505A}
-.modal-kicker{color:#008F99}
-.modal-close{background:#F4D2C0;color:#4B0015}
-.booking-panel{border-color:#E2BBAA}
-.booking-panel input,.booking-panel select{border-color:#D9A995;background:#FFF9F3;color:#4B0015}
-.booking-panel .policy{background:#F9D9C4;color:#633342}
-.booking-panel .form-status,.booking-panel .field-hint{color:#79505A}
-
-
-/* DIGITAL MEMORY — VIBRANT MOSAIC EDITION */
-:root{
-  --ink:#111111;
-  --muted:#51515A;
-  --paper:#FAF9F5;
-  --pink:#FF176B;
-  --orange:#FF6A00;
-  --yellow:#FFD400;
-  --purple:#7B2CFF;
-  --blue:#168BFF;
-  --teal:#00D5D8;
-  --line:rgba(17,17,17,.16);
-  --shadow:0 18px 48px rgba(0,0,0,.12);
-}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+body{background:#F7F6F2;color:#111;font-family:'DM Sans',Arial,sans-serif}
 button,input,select{font-family:'DM Sans',Arial,sans-serif}
-.nav{width:100%;max-width:none;margin:0;padding:18px max(20px,calc((100% - 1200px)/2));background:#111;color:#fff}
+.nav{width:100%;max-width:none;margin:0;padding:17px max(20px,calc((100% - 1200px)/2));background:#111;color:#fff}
 .brand{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
 .brand small{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.22em;color:#e9e9e9}
 .navlinks{font-family:'DM Sans',sans-serif;color:#f4f4f4;font-weight:800}
-.navlinks a:hover{color:var(--yellow)}
+.navlinks a:hover{color:#F6C94B}
 .btn,.pill{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;letter-spacing:-.01em}
 .btn{background:#111;color:#fff}
-.btn-bright{background:linear-gradient(100deg,#FF176B,#FF6A00);color:#fff;box-shadow:0 8px 20px rgba(255,23,107,.2)}
+.btn-bright{background:linear-gradient(100deg,#F21863,#F36B32);color:#fff;box-shadow:0 7px 17px rgba(242,24,99,.18)}
 .pill{background:#fff;border:1.5px solid #111;color:#111}
-.hero{padding:44px 0 54px;gap:32px}
-.eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.18em}
-.eyebrow:before{background:linear-gradient(90deg,#FF176B,#FFD400)}
-h1,.section-head h2,.section-title,.cta h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.065em}
-h1{font-size:clamp(48px,6.3vw,82px);line-height:.91}
-.gradient{background:linear-gradient(100deg,#FF176B 0%,#FF6A00 60%,#E9A900 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.035em}
-.hero-copy,.section-head p,.history p,.cta p{font-family:'DM Sans',sans-serif;color:#45454B;line-height:1.75}
-.hero-points{font-family:'DM Sans',sans-serif;color:#333;font-weight:800}
-.dot{background:#FF176B}
-/* Dense, colourful tile texture behind the hero collage */
-.hero-art{border:7px solid #111;border-radius:4px;min-height:440px;background-color:#111;background-image:repeating-conic-gradient(from 0deg,#FF176B 0% 25%,#FFD400 0% 50%,#00D5D8 0% 75%,#00D64B 0% 100%);background-size:64px 64px;box-shadow:0 18px 42px rgba(0,0,0,.18)}
-.hero-art:before{width:100%;height:100%;inset:0;border-radius:0;background:linear-gradient(135deg,rgba(0,0,0,.08),rgba(0,0,0,.32));filter:none}
-.hero-art:after{width:160px;height:160px;left:auto;right:8%;bottom:8%;background:#FF6A00aa;filter:blur(8px)}
-.art-label{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-style:normal;color:#111;background:#fff;padding:7px 10px;border:2px solid #111;box-shadow:4px 4px 0 #FFD400}
-.art-tile{border:4px solid #111;border-radius:3px;box-shadow:6px 7px 0 rgba(0,0,0,.35);font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
-.art-tile:nth-of-type(1){--a:#FF176B;--b:#7B2CFF}
-.art-tile:nth-of-type(2){--a:#FFD400;--b:#FF6A00}
-.art-tile:nth-of-type(3){--a:#00D5D8;--b:#168BFF}
-.art-tile:nth-of-type(4){--a:#00D64B;--b:#00A77A}
-.art-tile:nth-of-type(5){--a:#FF6A00;--b:#FF176B}
-.section{padding:68px 0}
-.mosaic-section{background:#F1F0EA;border-block:2px solid #111}
-.grid-shell{background:#fff;border:2px solid #111;border-radius:4px;box-shadow:8px 8px 0 #111;padding:22px}
+.home-intro{padding:25px 0 15px}
+.home-intro .eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.17em}
+.home-intro .eyebrow:before{background:linear-gradient(90deg,#F21863,#F6C94B)}
+.home-intro h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(35px,5vw,58px);line-height:.98;letter-spacing:-.065em;margin:12px 0 7px;font-weight:800}
+.home-intro .tagline{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2vw,23px);font-weight:700;letter-spacing:-.03em;margin:0 0 6px}
+.home-copy{font-family:'DM Sans',sans-serif;color:#55545A;font-size:13px;line-height:1.6;margin:0;max-width:720px}
+.gradient{background:linear-gradient(100deg,#F21863 0%,#F36B32 70%,#D99A00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.17em}
+.eyebrow:before{background:linear-gradient(90deg,#F21863,#F6C94B)}
+.mosaic-section{padding:16px 0 36px;background:#F1F0EA;border-block:1px solid #deddd7}
+.wall-heading{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:0 0 14px}
+.wall-heading .eyebrow{font-size:9px}
+.wall-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.055em;margin:5px 0 0}
+.wall-heading p{max-width:510px;margin:0;color:#55545A;font:12px/1.6 'DM Sans',sans-serif}
+.grid-shell{background:#fff;border:2px solid #111;border-radius:4px;box-shadow:7px 7px 0 #111;padding:18px}
 .grid-top h3,.how-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em}
 .grid-top p,.counter span,.grid-bottom,.legend{font-family:'DM Sans',sans-serif;color:#555}
-.counter strong{font-family:'Bricolage Grotesque',sans-serif;color:#FF176B;font-size:25px}
-.progress{background:#dedede;border-radius:2px;height:10px}
-.progress span{background:linear-gradient(90deg,#FF176B,#FF6A00,#FFD400);border-radius:2px}
+.counter strong{font-family:'Bricolage Grotesque',sans-serif;color:#F21863;font-size:24px}
+.progress{background:#dedede;border-radius:2px;height:9px}
+.progress span{background:linear-gradient(90deg,#F21863,#F36B32,#F6C94B);border-radius:2px}
 .controls input,.controls select{font-family:'DM Sans',sans-serif;border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
 .grid-viewport{background:#111;border:2px solid #111;border-radius:3px;padding:9px}
 .capsule-grid{gap:3px}
 .square{border:1.5px solid #111;border-radius:2px;background:#fff;box-shadow:1px 1px 0 rgba(0,0,0,.16)}
-.square.art-pink{background:linear-gradient(135deg,#FF176B,#FF5C9A)}
-.square.art-orange{background:linear-gradient(135deg,#FFD400,#FF6A00)}
+.square.art-pink{background:linear-gradient(135deg,#F21863,#FF5C9A)}
+.square.art-orange{background:linear-gradient(135deg,#F6C94B,#F36B32)}
 .square.art-purple{background:linear-gradient(135deg,#A56BFF,#6726E8)}
 .square.art-blue{background:linear-gradient(135deg,#39C6FF,#168BFF)}
-.square.art-teal{background:linear-gradient(135deg,#42F2D2,#00A77A)}
+.square.art-teal{background:linear-gradient(135deg,#42E8D0,#00A77A)}
 .square.art-saffron{background:linear-gradient(135deg,#FF9B35,#F04438)}
 .square.art-ivory{background:linear-gradient(135deg,#FFF2B8,#FFB6D0)}
 .square.occupied,.square.reserved{background:repeating-linear-gradient(135deg,#343434 0 4px,#171717 4px 8px)!important;border:1.5px solid #fff;cursor:not-allowed}
-.square:hover,.square:focus-visible{outline:3px solid #FFD400;outline-offset:1px;transform:scale(1.4)}
-.grid-bottom{color:#444}
-.how-grid{gap:12px}
+.square:hover,.square:focus-visible{outline:3px solid #F6C94B;outline-offset:1px;transform:scale(1.4)}
 .how-card{background:#fff!important;color:#111;border:2px solid #111;border-radius:4px;box-shadow:4px 4px 0 #111}
-.how-card:nth-child(1) .step-number{background:#FF176B;color:#fff}
-.how-card:nth-child(2) .step-number{background:#FFD400;color:#111}
-.how-card:nth-child(3) .step-number{background:#00D5D8;color:#111}
+.how-card:nth-child(1) .step-number{background:#F21863;color:#fff}
+.how-card:nth-child(2) .step-number{background:#F6C94B;color:#111}
+.how-card:nth-child(3) .step-number{background:#00C8C8;color:#111}
 .how-card:nth-child(4) .step-number{background:#00D64B;color:#111}
 .step-number{border-radius:3px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
 .how-card p{color:#505057}
-.history{background:#111;color:#fff;border-top:3px solid #FFD400}
-.history .eyebrow{color:#FFD400}
+.history{background:#111;color:#fff;border-top:3px solid #F6C94B}
+.history .eyebrow{color:#F6C94B}
 .history p{color:#ededed}
 .quote{font-family:'Bricolage Grotesque',sans-serif;font-style:italic;color:#FF6A9B}
-.cta{background:linear-gradient(110deg,#FF176B,#FF6A00 58%,#FFD400);color:#111}
+.cta{background:linear-gradient(110deg,#F21863,#F36B32 58%,#F6C94B);color:#111}
 .cta .eyebrow{color:#111!important}
 .cta p{color:#222}
 .cta .btn{background:#111;color:#fff;border:2px solid #111}
 .footer{color:#555}
-.footer-links a:hover{color:#FF176B}
+.footer-links a:hover{color:#F21863}
 .modal{background:rgba(0,0,0,.72)}
-.modal-card{background:#FAF9F5;color:#111;border:2px solid #111;border-radius:6px;box-shadow:10px 10px 0 rgba(0,0,0,.3)}
+.modal-card{background:#F7F6F2;color:#111;border:2px solid #111;border-radius:6px;box-shadow:10px 10px 0 rgba(0,0,0,.3)}
 .modal-card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em}
 .modal-card p,.notice{color:#555}
-.modal-kicker{font-family:'DM Sans',sans-serif;color:#FF176B;font-weight:800}
-.modal-close{background:#FFD400;color:#111;border-radius:3px}
+.modal-kicker{font-family:'DM Sans',sans-serif;color:#F21863;font-weight:800}
+.modal-close{background:#F6C94B;color:#111;border-radius:3px}
 .booking-panel{border-color:#ddd}
 .booking-panel input,.booking-panel select{border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
-.booking-panel .policy{background:#FFF0D6;color:#333;border-left:4px solid #FF176B;border-radius:3px}
+.booking-panel .policy{background:#FFF0D6;color:#333;border-left:4px solid #F21863;border-radius:3px}
 .booking-panel .form-status,.booking-panel .field-hint{color:#555}
-@media(max-width:850px){
- .nav{padding:16px 20px}
- .hero{grid-template-columns:1fr}
- .hero-art{min-height:360px}
-}
+@media(max-width:850px){.nav{padding:15px 20px}.wall-heading{align-items:start}}
 @media(max-width:560px){
- .nav{padding:14px 13px}
- .brand{font-size:21px}
- h1{font-size:clamp(43px,12vw,62px);line-height:.94}
- .hero-art{min-height:310px}
+ .nav{padding:13px}.brand{font-size:21px}
+ .home-intro{padding:20px 0 12px}
+ .home-intro h1{font-size:clamp(34px,10vw,48px)}
+ .mosaic-section{padding:12px 0 25px}
+ .wall-heading{display:block;margin-bottom:12px}
+ .wall-heading p{margin-top:6px}
  .grid-shell{padding:12px;box-shadow:4px 4px 0 #111}
  .capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
  .square{border-width:1px}
 }
-
 </style>
 </head>
 
@@ -366,42 +265,25 @@ h1{font-size:clamp(48px,6.3vw,82px);line-height:.91}
   <a href="#how">How It Works</a>
   <a href="#about">About</a>
  </nav>
- <a class="btn btn-bright" href="#grid">PRESERVE YOUR MOMENT ↗</a>
+ <a class="btn btn-bright" href="#grid">EXPLORE THE WALL ↗</a>
 </header>
 
 <main>
-<section class="wrap hero" id="home">
- <div>
-  <div class="eyebrow">A living digital memory wall</div>
-  <h1>YOUR STORY.<br><span class="gradient">YOUR SPACE.</span><br>YOUR MEMORY.</h1>
-  <p class="tagline">Make an advertisement. Make a memory.</p>
-  <p class="hero-copy">A colourful digital wall where people, creators, businesses and brands preserve a little piece of their story. Choose a square, share your moment and become part of a growing collection of memories.</p>
-  <a class="btn btn-bright" href="#grid">EXPLORE THE DIGITAL WALL →</a>
-  <div class="hero-points">
-   <span><i class="dot"></i> Your story</span>
-   <span><i class="dot" style="background:#7c5cff"></i> Your space</span>
-   <span><i class="dot" style="background:#45d2b0"></i> A lasting memory</span>
-  </div>
- </div>
- <div class="hero-art">
-  <span class="art-label a">little moments, big meaning</span>
-  <span class="art-label b">your story belongs here</span>
-  <div class="art-tile">✦</div>
-  <div class="art-tile">♥</div>
-  <div class="art-tile">DM</div>
-  <div class="art-tile">✳</div>
-  <div class="art-tile">✧</div>
- </div>
+<section class="wrap home-intro" id="home">
+ <div class="eyebrow">A living digital memory wall</div>
+ <h1>YOUR STORY. <span class="gradient">YOUR SPACE.</span></h1>
+ <p class="tagline">Make an advertisement. Make a memory.</p>
+ <p class="home-copy">A shared digital wall for people, creators, businesses and brands. Choose a square and give your story a place.</p>
 </section>
 
 <section class="section mosaic-section" id="grid">
  <div class="wrap">
-  <div class="section-head">
+  <div class="wall-heading">
    <div>
-    <div class="eyebrow">One square at a time</div>
-    <h2 class="section-title">THE DIGITAL<br><span class="gradient">MEMORY WALL.</span></h2>
+    <div class="eyebrow">Explore the wall</div>
+    <h2 class="wall-title">THE MEMORY WALL</h2>
    </div>
-   <p>Explore the wall and find your space. Select any available square to view its participation fee. A second set of squares will open automatically when the first set is filled.</p>
+   <p>Select an available square to view its details and participation fee. More squares open automatically as the collection grows.</p>
   </div>
 
   <div class="grid-shell">
@@ -467,13 +349,13 @@ h1{font-size:clamp(48px,6.3vw,82px);line-height:.91}
    </article>
    <article class="how-card">
     <div class="step-number">03</div>
-    <h3>Go live instantly</h3>
-    <p>Your entry appears on the public wall immediately after submission. Content may be moderated later if it breaks the guidelines.</p>
+    <h3>Published immediately</h3>
+    <p>Your entry appears on the wall after submission. Inappropriate content may be removed later under the content guidelines.</p>
    </article>
    <article class="how-card">
     <div class="step-number">04</div>
-    <h3>Preserve your memory</h3>
-    <p>Your story becomes part of the growing Digital Memory collection.</p>
+    <h3>Share your place</h3>
+    <p>Your square becomes part of the growing Digital Memory collection.</p>
    </article>
   </div>
  </div>
