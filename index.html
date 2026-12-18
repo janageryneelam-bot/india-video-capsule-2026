@@ -254,6 +254,23 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
  .capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
  .square{border-width:1px}
 }
+
+/* FAQ + TESTIMONIALS */
+.faq-section{background:#F7F6F2}
+.faq-list{display:grid;gap:10px;max-width:920px;margin:0 auto}
+.faq-item{border:1.5px solid #111;background:#fff;padding:0 19px;border-radius:4px;box-shadow:3px 3px 0 #111}
+.faq-item summary{cursor:pointer;list-style:none;padding:17px 34px 17px 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:'+';position:absolute;right:0;top:12px;font:800 24px 'Bricolage Grotesque',sans-serif;color:#F21863}
+.faq-item[open] summary:after{content:'−'}
+.faq-item p{margin:0;padding:0 0 18px;color:#55545A;font:13px/1.75 'DM Sans',sans-serif;max-width:780px}
+.testimonials-section{background:#F1F0EA;border-block:1px solid #deddd7}
+.testimonial-empty{max-width:760px;margin:0 auto;text-align:center;padding:36px 26px;background:#fff;border:2px solid #111;border-radius:4px;box-shadow:6px 6px 0 #111}
+.testimonial-mark{font:800 64px/1 Georgia,serif;color:#F21863;height:48px}
+.testimonial-empty h3{font:800 clamp(20px,3vw,28px)/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:10px 0}
+.testimonial-empty p{max-width:540px;margin:0 auto 20px;color:#55545A;font:13px/1.7 'DM Sans',sans-serif}
+@media(max-width:560px){.faq-item{padding-inline:14px}.faq-item summary{font-size:14px}.testimonial-empty{padding:28px 18px}}
+
 </style>
 </head>
 
@@ -264,6 +281,8 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
   <a href="#grid">Digital Wall</a>
   <a href="#how">How It Works</a>
   <a href="#about">About</a>
+  <a href="#faq">FAQ</a>
+  <a href="#testimonials">Testimonials</a>
  </nav>
  <a class="btn btn-bright" href="#grid">EXPLORE THE WALL ↗</a>
 </header>
@@ -357,6 +376,74 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
     <h3>Share your place</h3>
     <p>Your square becomes part of the growing Digital Memory collection.</p>
    </article>
+  </div>
+ </div>
+</section>
+
+<section class="section faq-section" id="faq">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">A few helpful answers</div>
+    <h2 class="section-title">FREQUENTLY <span class="gradient">ASKED.</span></h2>
+   </div>
+   <p>Everything you need to know before adding your square to Digital Memory.</p>
+  </div>
+  <div class="faq-list">
+   <details class="faq-item">
+    <summary>What is Digital Memory?</summary>
+    <p>Digital Memory is a shared digital wall where people, creators, businesses and brands can reserve a square and share a short video, a destination link, or both.</p>
+   </details>
+   <details class="faq-item">
+    <summary>How much does one square cost?</summary>
+    <p>The participation fee is ₹199 per square. The fee is shown when you select an available square; it is not displayed on the homepage.</p>
+   </details>
+   <details class="faq-item">
+    <summary>What can I submit?</summary>
+    <p>You can submit a short video of up to five seconds, a website or destination link, or both. Video uploads must be no larger than 50 MB and use an accepted format shown in the submission form.</p>
+   </details>
+   <details class="faq-item">
+    <summary>When will my submission appear?</summary>
+    <p>Your entry is published after you successfully submit the required details and content.</p>
+   </details>
+   <details class="faq-item">
+    <summary>How long do I have to submit my content after payment?</summary>
+    <p>You have eight hours after successful payment to complete your submission. If you do not submit within that period, the square is released and the payment is not refunded.</p>
+   </details>
+   <details class="faq-item">
+    <summary>Can I edit or replace my submission after uploading?</summary>
+    <p>No. Once submitted, the content cannot be changed or replaced. Please review your details and files carefully before submitting.</p>
+   </details>
+   <details class="faq-item">
+    <summary>What happens if my content is inappropriate?</summary>
+    <p>Vulgar or inappropriate content is not allowed. Digital Memory may remove content that violates its content guidelines. No refund or replacement is provided for removed content.</p>
+   </details>
+   <details class="faq-item">
+    <summary>Are payments refundable?</summary>
+    <p>Payments are not refundable if you miss the eight-hour submission window or if submitted content is removed for violating the content guidelines. Please review the Refund Policy before booking.</p>
+   </details>
+   <details class="faq-item">
+    <summary>Can people outside India participate?</summary>
+    <p>Digital Memory is intended for a global audience. Available payment methods depend on the payment options enabled for your checkout and your location.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="section testimonials-section" id="testimonials">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">Real voices, shared memories</div>
+    <h2 class="section-title">THE WALL, <span class="gradient">IN THEIR WORDS.</span></h2>
+   </div>
+   <p>As the Digital Memory community grows, this is where genuine participant experiences will be shared.</p>
+  </div>
+  <div class="testimonial-empty">
+   <div class="testimonial-mark" aria-hidden="true">“</div>
+   <h3>Be one of the first voices on the wall.</h3>
+   <p>We’ll feature real feedback from participants here—with their permission. No made-up reviews, just genuine stories.</p>
+   <a class="btn btn-bright" href="#grid">EXPLORE THE WALL ↗</a>
   </div>
  </div>
 </section>
