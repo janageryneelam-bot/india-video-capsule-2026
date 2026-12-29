@@ -1,159 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#570018">
-<meta name="description" content="Digital Memory — Your story. Your space. Your memory.">
-<title>Digital Memory | Your Story. Your Space.</title>
-
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Digital Memory — Make an advertisement. Make a memory.">
+<title>Digital Memory | Make an advertisement. Make a memory.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink:#202044;
-  --muted:#686783;
-  --paper:#fff9f1;
-  --pink:#ff4e9b;
-  --orange:#ff8b45;
-  --yellow:#ffd85b;
-  --purple:#7c5cff;
-  --blue:#48bce8;
-  --teal:#45d2b0;
-  --line:rgba(32,32,68,.13);
-  --shadow:0 18px 55px rgba(77,49,120,.12);
+:root{
+  --ink:#111936;--muted:#667085;--paper:#fff;--line:#e8eaf2;
+  --pink:#ec168c;--purple:#7439ed;--blue:#168de2;--teal:#20cbb2;
+  --occupied:#8b45e8;--shadow:0 16px 45px rgba(44,35,92,.09);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
-.brand{font-size:21px;font-weight:950;letter-spacing:-.06em;line-height:.9}
-.brand small{display:block;font-size:9px;letter-spacing:.18em;margin-top:7px}
-.navlinks{display:flex;gap:22px;font-size:12px;font-weight:800;color:var(--muted)}
-.navlinks a:hover{color:var(--pink)}
-.btn,.pill{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:0;border-radius:999px;padding:13px 18px;font-size:12px;
-  font-weight:900;cursor:pointer;transition:.2s
-}
-.btn{background:var(--ink);color:white}
-.btn:hover,.pill:hover{transform:translateY(-2px)}
-.btn-bright{background:linear-gradient(100deg,var(--pink),var(--orange));color:white}
-.pill{background:white;border:1px solid var(--line);color:var(--ink)}
-.hero{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;padding:48px 0 65px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:950;color:#6b55c5}
-.eyebrow:before{content:"";width:24px;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--orange))}
-h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margin:22px 0;font-weight:1000}
-.gradient{background:linear-gradient(100deg,var(--pink),var(--orange) 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:clamp(19px,2vw,26px);font-weight:850;letter-spacing:-.04em;margin:0 0 14px}
-.hero-copy{max-width:480px;font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:22px}
-.hero-points{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:22px;color:var(--muted);font-size:11px;font-weight:800}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);display:inline-block}
-.hero-art{min-height:440px;position:relative;border-radius:30px;background:linear-gradient(135deg,#ffe0ed,#eee4ff 48%,#d9f8ed);overflow:hidden;box-shadow:var(--shadow)}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}
-.hero-art:before{width:250px;height:250px;right:-50px;top:-60px;background:#ffcb68aa}
-.hero-art:after{width:260px;height:260px;left:-70px;bottom:-110px;background:#ff73b4aa}
-.art-label{position:absolute;z-index:2;font:italic 14px Georgia,serif;color:#5d4a83}
-.art-label.a{left:7%;top:7%;transform:rotate(-8deg)}
-.art-label.b{right:6%;bottom:7%;transform:rotate(7deg)}
-.art-tile{position:absolute;width:29%;height:39%;border:6px solid white;border-radius:13px;box-shadow:0 18px 35px #4a327733;display:grid;place-items:center;color:white;font-size:40px;font-weight:1000;transform:rotate(var(--r));background:linear-gradient(135deg,var(--a),var(--b))}
-.art-tile:nth-of-type(1){left:10%;top:19%;--r:-8deg;--a:#ff4e9b;--b:#a85cff}
-.art-tile:nth-of-type(2){right:10%;top:10%;--r:7deg;--a:#ffd85b;--b:#ff8b45}
-.art-tile:nth-of-type(3){left:36%;top:36%;width:34%;height:43%;--r:3deg;--a:#48bce8;--b:#7c5cff}
-.art-tile:nth-of-type(4){right:5%;bottom:5%;width:26%;height:32%;--r:-7deg;--a:#45d2b0;--b:#159caa}
-.art-tile:nth-of-type(5){left:7%;bottom:5%;width:25%;height:30%;--r:5deg;--a:#ff8b45;--b:#ff4e9b}
-.section{padding:72px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
-.section-head h2,.section-title{font-size:clamp(32px,4.8vw,56px);letter-spacing:-.075em;line-height:.95;margin:12px 0;font-weight:1000}
-.section-head p{max-width:590px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-.mosaic-section{background:linear-gradient(135deg,#fff5f7,#f4efff 50%,#eafaf5);border-block:1px solid #eadff5}
-.grid-shell{padding:24px;border:1px solid #e6dcf2;border-radius:24px;background:rgba(255,255,255,.75);box-shadow:var(--shadow)}
-.grid-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.grid-top h3{font-size:15px;margin:0 0 6px}
+.wrap{width:min(1240px,calc(100% - 44px));margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:19px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 24px/1 "Manrope",sans-serif;letter-spacing:-1.2px}
+.brand-mark{display:grid;grid-template-columns:repeat(2,12px);gap:3px}
+.brand-mark i{width:12px;height:12px;border-radius:3px;display:block}
+.brand-mark i:nth-child(1){background:#ec168c}.brand-mark i:nth-child(2){background:#ff8a42}
+.brand-mark i:nth-child(3){background:#168de2}.brand-mark i:nth-child(4){background:#843ee9}
+.navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:800;color:#252c49}
+.navlinks a:hover{color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;padding:14px 21px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #7439ed2b;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center;padding:45px 0 48px;min-height:440px}
+.hero h1{font:800 clamp(38px,5.1vw,66px)/1.04 "Manrope",sans-serif;letter-spacing:-3.4px;margin:0 0 18px;max-width:650px}
+.gradient{background:linear-gradient(100deg,#ec168c,#7439ed 75%,#168de2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(17px,1.8vw,22px);font-weight:600;margin:0 0 22px}
+.hero-copy{max-width:520px;color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 24px}
+.hero-art{height:350px;position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(circle at 15% 20%,#ffd9ef 0,transparent 33%),radial-gradient(circle at 85% 20%,#d9e9ff 0,transparent 38%),linear-gradient(135deg,#fbf4ff,#eef8ff 55%,#fff1f7);box-shadow:var(--shadow)}
+.wall-ribbon{position:absolute;left:4%;right:-8%;top:23%;height:58%;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(4,1fr);gap:4px;transform:perspective(650px) rotateY(-17deg) rotateZ(-5deg);filter:drop-shadow(0 18px 16px #392b6630)}
+.wall-ribbon span{border:2px solid #ffffffd9;border-radius:4px;background:linear-gradient(135deg,#ec168c,#8b42ed)}
+.wall-ribbon span:nth-child(5n){background:linear-gradient(135deg,#168de2,#28cbb9)}
+.wall-ribbon span:nth-child(4n){background:linear-gradient(135deg,#ff9b63,#ffd45e)}
+.wall-ribbon span:nth-child(7n){background:linear-gradient(135deg,#8c5cff,#d946ef)}
+.wall-ribbon span:nth-child(11n){background:linear-gradient(135deg,#1b3a86,#168de2)}
+.wall-ribbon span.photo{display:grid;place-items:center;color:white;font-size:21px;background:linear-gradient(135deg,#263f77,#f08b75)}
+.art-caption{position:absolute;left:22px;bottom:19px;padding:9px 13px;border-radius:99px;background:#ffffffd9;color:#4a397a;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}
+.hero-cta{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.hero-note{font-size:11px;color:var(--muted);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e8e6f2;border-radius:17px;background:#fff;box-shadow:var(--shadow);margin:0 auto 56px;padding:17px 12px}
+.stat{display:flex;align-items:center;justify-content:center;gap:13px;padding:7px 14px}
+.stat+.stat{border-left:1px solid #dfe1ec}
+.stat-icon{font-size:25px;color:var(--purple)}
+.stat strong{display:block;font:800 15px "Manrope",sans-serif}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.section{padding:64px 0}
+.wall-section{padding:28px 0 58px;background:linear-gradient(135deg,#fbf8ff,#f1f7ff 60%,#fff7fb);border-block:1px solid #eee9f6}
+.section-heading{text-align:center;margin:0 auto 25px}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);font-weight:800}
+.section-heading h2{font:800 clamp(28px,3.5vw,42px)/1.1 "Manrope",sans-serif;letter-spacing:-1.8px;margin:7px 0}
+.section-heading p{font-size:13px;color:var(--muted);margin:0}
+.grid-shell{padding:20px;border:1px solid #e6e2f0;border-radius:22px;background:#fff;box-shadow:var(--shadow)}
+.grid-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.grid-top h3{font:800 17px "Manrope",sans-serif;margin:0 0 5px}
 .grid-top p{margin:0;color:var(--muted);font-size:12px}
 .counter{text-align:right;white-space:nowrap}
-.counter strong{display:block;font-size:22px;color:#e83e91}
+.counter strong{display:block;color:var(--purple);font:800 21px "Manrope",sans-serif}
 .counter span{font-size:10px;color:var(--muted)}
-.progress{height:8px;background:#e8e0f1;border-radius:99px;overflow:hidden;margin:20px 0}
-.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),var(--orange),var(--purple));transition:width .3s}
-.controls{display:flex;gap:10px;margin-bottom:15px}
-.controls input,.controls select{min-width:0;padding:12px 14px;border:1px solid #e0d7ed;border-radius:12px;background:white;color:var(--ink)}
+.progress{height:7px;background:#edf0f7;border-radius:99px;overflow:hidden;margin:17px 0}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));transition:width .3s}
+.controls{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.controls input,.controls select{min-width:0;padding:11px 13px;border:1px solid #e0e4ee;border-radius:10px;background:#fff;color:var(--ink);font-size:12px}
 .controls input{flex:1}
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 13px;font-size:10px;font-weight:800;color:var(--muted)}
-.legend span{display:flex;align-items:center;gap:6px}
-.swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
-.grid-viewport{background:#242858;border-radius:15px;padding:8px;overflow:auto;max-height:560px}
+.legend{display:flex;gap:17px;flex-wrap:wrap;margin:0 0 12px;color:#505a73;font-size:11px;font-weight:700}
+.legend span{display:flex;align-items:center;gap:7px}
+.swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
+.grid-viewport{height:min(66vh,620px);min-height:390px;overflow:auto;border-radius:13px;background:#f3f4fa;padding:8px;scrollbar-color:#a58be9 #eceaf3}
 .capsule-grid{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px;min-width:560px}
-.square{position:relative;border:1px solid #ffffffa8;border-radius:3px;aspect-ratio:1;min-width:0;padding:0;cursor:pointer;background:white;transition:.12s}
-.square:hover,.square:focus-visible{z-index:2;transform:scale(1.35);filter:brightness(1.13);outline:2px solid white;outline-offset:1px}
-.square.art-pink{background:linear-gradient(135deg,#ff4e9b,#ff9b9b)}
-.square.art-orange{background:linear-gradient(135deg,#ffd85b,#ff8b45)}
-.square.art-purple{background:linear-gradient(135deg,#a58aff,#6d50d8)}
-.square.art-blue{background:linear-gradient(135deg,#70dbef,#3789d8)}
-.square.art-teal{background:linear-gradient(135deg,#76e5c3,#159caa)}
-.square.art-saffron{background:linear-gradient(135deg,#ffbc67,#f05e58)}
-.square.art-ivory{background:linear-gradient(135deg,#fff0c4,#e7b7d6)}
-.square.occupied,.square.reserved{background:linear-gradient(135deg,#596078,#252943)!important;cursor:not-allowed}
-.grid-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:var(--muted)}
-.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.how-card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
-.how-card:nth-child(1){background:#fff0f6}
-.how-card:nth-child(2){background:#fff7dc}
-.how-card:nth-child(3){background:#f0eaff}
-.how-card:nth-child(4){background:#e6faf4}
-.step-number{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:white;font-weight:950;margin-bottom:18px}
-.how-card h3{margin:0 0 8px;font-size:15px}
-.how-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-.history{background:linear-gradient(120deg,#ffe0ed,#ece4ff 50%,#dff8ed);padding:70px 0}
-.history-inner{max-width:780px}
-.history p{max-width:650px;color:#625c7b;line-height:1.8;font-size:14px}
-.quote{font:italic clamp(24px,3vw,36px) Georgia,serif;color:#6946a4;margin:20px 0}
-.cta{padding:75px 0;background:linear-gradient(110deg,#6d4ce5,#e94d9a 55%,#ff8b45);color:white;text-align:center}
-.cta h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.07em;line-height:.95;margin:18px auto;max-width:800px}
-.cta p{color:#fff4ff;font-size:14px;line-height:1.7}
-.cta .btn{background:white;color:#33244d}
-.footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0;color:var(--muted);font-size:11px}
-.footer-links{display:flex;gap:13px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;z-index:20;background:#28204199;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
+.square{position:relative;min-width:0;padding:0;border:1px solid #ffffffb5;border-radius:3px;aspect-ratio:1;cursor:pointer;transition:transform .12s,filter .12s;background:#f6a0cf}
+.square:hover,.square:focus-visible{z-index:2;transform:scale(1.25);filter:brightness(1.08);outline:2px solid #fff;outline-offset:1px}
+.square.art-pink{background:linear-gradient(135deg,#ff55ae,#ed168c)}
+.square.art-orange{background:linear-gradient(135deg,#ffcf75,#ff8748)}
+.square.art-purple{background:linear-gradient(135deg,#b18bff,#783be8)}
+.square.art-blue{background:linear-gradient(135deg,#7bd8ff,#168de2)}
+.square.art-teal{background:linear-gradient(135deg,#7be9d7,#18bda9)}
+.square.art-saffron{background:linear-gradient(135deg,#ffb36e,#ef6860)}
+.square.art-ivory{background:linear-gradient(135deg,#fff0bd,#e8b7d7)}
+.square.occupied,.square.reserved{background:linear-gradient(135deg,#9254e8,#5926ae)!important;cursor:not-allowed}
+.square.selected{outline:3px solid #14234f;outline-offset:-3px;box-shadow:inset 0 0 0 2px #fff;transform:scale(.96);z-index:1}
+.square.drag-preview{outline:2px solid #14234f;outline-offset:-2px}
+.selection-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 10px}
+.selection-tools .tool-label{font-size:11px;font-weight:800;color:#4f5870;margin-right:3px}
+.selection-tools button{border:1px solid #dedbea;background:#fff;color:#333b58;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.selection-tools button.active{background:#7439ed;color:#fff;border-color:#7439ed}
+.selection-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 14px;border-radius:12px;background:#f4efff;border:1px solid #e4d9ff;margin-top:13px}
+.selection-summary strong{font-size:12px}.selection-summary small{display:block;color:#6e6680;font-size:10px;margin-top:3px}
+.selection-summary .selection-price{font:800 18px "Manrope",sans-serif;color:#7138db}
+.selection-summary button{border:0;border-radius:9px;padding:10px 13px;background:#7439ed;color:white;font-size:11px;font-weight:800;cursor:pointer}
+.selection-summary button:disabled{opacity:.45;cursor:not-allowed}
+.grid-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:11px}
+.how-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.how-card{padding:20px 16px;border:1px solid #e9e8f0;border-radius:16px;background:#fff}
+.step-number{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#f2eaff;color:var(--purple);font-weight:800;margin-bottom:15px}
+.how-card h3{font:800 14px "Manrope",sans-serif;margin:0 0 7px}
+.how-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.why{display:grid;grid-template-columns:1.15fr repeat(4,1fr);gap:15px;align-items:center;padding:23px 25px;border-radius:18px;background:linear-gradient(105deg,#7627b8,#5746d9 52%,#079dd5);color:white}
+.why h2{font:800 22px "Manrope",sans-serif;margin:0}
+.why-item strong{display:block;font-size:13px}
+.why-item span{display:block;color:#f1eaff;font-size:10px;line-height:1.5;margin-top:4px}
+.faq{max-width:850px;margin:auto}
+.faq details{padding:16px 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:800;font-size:13px}
+.faq p{font-size:12px;line-height:1.7;color:var(--muted)}
+.footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:25px 0;color:var(--muted);font-size:11px}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:20;background:#1d1744a8;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-card{width:min(440px,100%);padding:28px;border-radius:22px;background:#fff9f1;box-shadow:0 30px 100px #25143e55;position:relative}
-.modal-close{position:absolute;right:14px;top:12px;border:0;border-radius:50%;width:35px;height:35px;background:#eee7f8;cursor:pointer;font-size:20px}
-.modal-kicker{font-size:10px;font-weight:950;letter-spacing:.15em;color:#9a4dd2}
-.modal-card h3{font-size:28px;letter-spacing:-.05em;margin:12px 0}
-.modal-card p{font-size:13px;line-height:1.7;color:var(--muted)}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.notice{font-size:10px;color:#766d89;line-height:1.6;margin-top:15px}
-@media(max-width:850px){
- .navlinks{display:none}
- .hero{grid-template-columns:1fr;padding-top:25px}
- .hero-art{min-height:380px}
- .how-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
- .wrap{width:calc(100% - 26px)}
- .nav{padding:17px 0}
- .brand{font-size:17px}
- .hero{padding:25px 0 42px;gap:24px}
- .hero-art{min-height:330px}
- .section{padding:52px 0}
- .section-head{display:block}
- .grid-shell{padding:13px}
- .grid-top{align-items:start}
- .counter strong{font-size:18px}
- .controls{flex-direction:column}
- .capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
- .grid-viewport{padding:5px;max-height:460px}
- .how-grid{grid-template-columns:1fr}
- .footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-/* Booking and content submission */
+.modal-card{width:min(460px,100%);max-height:90vh;overflow:auto;padding:27px;border-radius:20px;background:#fff;box-shadow:0 30px 100px #25143e55;position:relative}
+.modal-close{position:absolute;right:13px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#f0eaff;cursor:pointer;font-size:20px}
+.modal-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--purple)}
+.modal-card h3{font:800 26px "Manrope",sans-serif;letter-spacing:-1px;margin:12px 0}
+.modal-card p{font-size:12px;line-height:1.7;color:var(--muted)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dfe2eb;border-radius:12px;padding:12px 16px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;cursor:pointer}
+.notice{font-size:10px;color:#766d89;line-height:1.6;margin-top:14px}
 .booking-panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .booking-panel[hidden]{display:none!important}
 .booking-panel label{display:block;font-size:11px;font-weight:850;margin:12px 0 6px}
@@ -162,338 +131,146 @@ h1{font-size:clamp(48px,6.4vw,84px);line-height:.87;letter-spacing:-.085em;margi
 .booking-panel .form-status{font-size:11px;line-height:1.6;color:var(--muted);margin-top:10px}
 .booking-panel .btn{margin-top:14px;width:100%}
 .booking-panel .field-hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px}
-
-
-/* DIGITAL MEMORY — CHALK WHITE, INK BLACK, PINK & ORANGE */
-:root{
-  --ink:#111111; --muted:#55545A; --paper:#F7F6F2;
-  --pink:#F21863; --orange:#F36B32; --yellow:#F6C94B;
-  --purple:#7B2CFF; --blue:#168BFF; --teal:#00C8C8;
-  --line:rgba(17,17,17,.16); --shadow:0 14px 36px rgba(0,0,0,.10);
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:20px}.hero h1{font-size:clamp(34px,5.4vw,52px)}.how-grid{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 26px)}.nav{padding:14px 0}.brand{font-size:19px}.navlinks{display:none}
+ .hero{grid-template-columns:1fr;padding:25px 0 30px;gap:22px}.hero h1{font-size:clamp(36px,10vw,49px);letter-spacing:-2px}
+ .hero-art{height:235px}.stats{grid-template-columns:1fr;margin-bottom:30px;padding:8px}.stat{justify-content:flex-start;padding:10px 12px}.stat+.stat{border-left:0;border-top:1px solid var(--line)}
+ .wall-section{padding:25px 0 35px}.grid-shell{padding:12px}.grid-top{align-items:flex-start}.counter strong{font-size:16px}.counter span{font-size:9px}
+ .controls{flex-direction:column;align-items:stretch}.controls input,.controls select{width:100%}.capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
+ .grid-viewport{height:58vh;min-height:320px;padding:5px}.how-grid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr;padding:18px}
 }
-body{background:#F7F6F2;color:#111;font-family:'DM Sans',Arial,sans-serif}
-button,input,select{font-family:'DM Sans',Arial,sans-serif}
-.nav{width:100%;max-width:none;margin:0;padding:17px max(20px,calc((100% - 1200px)/2));background:#111;color:#fff}
-.brand{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
-.brand small{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.22em;color:#e9e9e9}
-.navlinks{font-family:'DM Sans',sans-serif;color:#f4f4f4;font-weight:800}
-.navlinks a:hover{color:#F6C94B}
-.btn,.pill{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;letter-spacing:-.01em}
-.btn{background:#111;color:#fff}
-.btn-bright{background:linear-gradient(100deg,#F21863,#F36B32);color:#fff;box-shadow:0 7px 17px rgba(242,24,99,.18)}
-.pill{background:#fff;border:1.5px solid #111;color:#111}
-.home-intro{padding:25px 0 15px}
-.home-intro .eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.17em}
-.home-intro .eyebrow:before{background:linear-gradient(90deg,#F21863,#F6C94B)}
-.home-intro h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(35px,5vw,58px);line-height:.98;letter-spacing:-.065em;margin:12px 0 7px;font-weight:800}
-.home-intro .tagline{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2vw,23px);font-weight:700;letter-spacing:-.03em;margin:0 0 6px}
-.home-copy{font-family:'DM Sans',sans-serif;color:#55545A;font-size:13px;line-height:1.6;margin:0;max-width:720px}
-.gradient{background:linear-gradient(100deg,#F21863 0%,#F36B32 70%,#D99A00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font-family:'DM Sans',sans-serif;color:#111;font-weight:800;letter-spacing:.17em}
-.eyebrow:before{background:linear-gradient(90deg,#F21863,#F6C94B)}
-.mosaic-section{padding:16px 0 36px;background:#F1F0EA;border-block:1px solid #deddd7}
-.wall-heading{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:0 0 14px}
-.wall-heading .eyebrow{font-size:9px}
-.wall-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.055em;margin:5px 0 0}
-.wall-heading p{max-width:510px;margin:0;color:#55545A;font:12px/1.6 'DM Sans',sans-serif}
-.grid-shell{background:#fff;border:2px solid #111;border-radius:4px;box-shadow:7px 7px 0 #111;padding:18px}
-.grid-top h3,.how-card h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em}
-.grid-top p,.counter span,.grid-bottom,.legend{font-family:'DM Sans',sans-serif;color:#555}
-.counter strong{font-family:'Bricolage Grotesque',sans-serif;color:#F21863;font-size:24px}
-.progress{background:#dedede;border-radius:2px;height:9px}
-.progress span{background:linear-gradient(90deg,#F21863,#F36B32,#F6C94B);border-radius:2px}
-.controls input,.controls select{font-family:'DM Sans',sans-serif;border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
-.grid-viewport{background:#111;border:2px solid #111;border-radius:3px;padding:9px}
-.capsule-grid{gap:3px}
-.square{border:1.5px solid #111;border-radius:2px;background:#fff;box-shadow:1px 1px 0 rgba(0,0,0,.16)}
-.square.art-pink{background:linear-gradient(135deg,#F21863,#FF5C9A)}
-.square.art-orange{background:linear-gradient(135deg,#F6C94B,#F36B32)}
-.square.art-purple{background:linear-gradient(135deg,#A56BFF,#6726E8)}
-.square.art-blue{background:linear-gradient(135deg,#39C6FF,#168BFF)}
-.square.art-teal{background:linear-gradient(135deg,#42E8D0,#00A77A)}
-.square.art-saffron{background:linear-gradient(135deg,#FF9B35,#F04438)}
-.square.art-ivory{background:linear-gradient(135deg,#FFF2B8,#FFB6D0)}
-.square.occupied,.square.reserved{background:repeating-linear-gradient(135deg,#343434 0 4px,#171717 4px 8px)!important;border:1.5px solid #fff;cursor:not-allowed}
-.square:hover,.square:focus-visible{outline:3px solid #F6C94B;outline-offset:1px;transform:scale(1.4)}
-.how-card{background:#fff!important;color:#111;border:2px solid #111;border-radius:4px;box-shadow:4px 4px 0 #111}
-.how-card:nth-child(1) .step-number{background:#F21863;color:#fff}
-.how-card:nth-child(2) .step-number{background:#F6C94B;color:#111}
-.how-card:nth-child(3) .step-number{background:#00C8C8;color:#111}
-.how-card:nth-child(4) .step-number{background:#00D64B;color:#111}
-.step-number{border-radius:3px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
-.how-card p{color:#505057}
-.history{background:#111;color:#fff;border-top:3px solid #F6C94B}
-.history .eyebrow{color:#F6C94B}
-.history p{color:#ededed}
-.quote{font-family:'Bricolage Grotesque',sans-serif;font-style:italic;color:#FF6A9B}
-.cta{background:linear-gradient(110deg,#F21863,#F36B32 58%,#F6C94B);color:#111}
-.cta .eyebrow{color:#111!important}
-.cta p{color:#222}
-.cta .btn{background:#111;color:#fff;border:2px solid #111}
-.footer{color:#555}
-.footer-links a:hover{color:#F21863}
-.modal{background:rgba(0,0,0,.72)}
-.modal-card{background:#F7F6F2;color:#111;border:2px solid #111;border-radius:6px;box-shadow:10px 10px 0 rgba(0,0,0,.3)}
-.modal-card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em}
-.modal-card p,.notice{color:#555}
-.modal-kicker{font-family:'DM Sans',sans-serif;color:#F21863;font-weight:800}
-.modal-close{background:#F6C94B;color:#111;border-radius:3px}
-.booking-panel{border-color:#ddd}
-.booking-panel input,.booking-panel select{border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
-.booking-panel .policy{background:#FFF0D6;color:#333;border-left:4px solid #F21863;border-radius:3px}
-.booking-panel .form-status,.booking-panel .field-hint{color:#555}
-@media(max-width:850px){.nav{padding:15px 20px}.wall-heading{align-items:start}}
-@media(max-width:560px){
- .nav{padding:13px}.brand{font-size:21px}
- .home-intro{padding:20px 0 12px}
- .home-intro h1{font-size:clamp(34px,10vw,48px)}
- .mosaic-section{padding:12px 0 25px}
- .wall-heading{display:block;margin-bottom:12px}
- .wall-heading p{margin-top:6px}
- .grid-shell{padding:12px;box-shadow:4px 4px 0 #111}
- .capsule-grid{grid-template-columns:repeat(25,minmax(0,1fr));min-width:0;gap:2px}
- .square{border-width:1px}
-}
-
-/* FAQ + TESTIMONIALS */
-.faq-section{background:#F7F6F2}
-.faq-list{display:grid;gap:10px;max-width:920px;margin:0 auto}
-.faq-item{border:1.5px solid #111;background:#fff;padding:0 19px;border-radius:4px;box-shadow:3px 3px 0 #111}
-.faq-item summary{cursor:pointer;list-style:none;padding:17px 34px 17px 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;position:relative}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary:after{content:'+';position:absolute;right:0;top:12px;font:800 24px 'Bricolage Grotesque',sans-serif;color:#F21863}
-.faq-item[open] summary:after{content:'−'}
-.faq-item p{margin:0;padding:0 0 18px;color:#55545A;font:13px/1.75 'DM Sans',sans-serif;max-width:780px}
-.testimonials-section{background:#F1F0EA;border-block:1px solid #deddd7}
-.testimonial-empty{max-width:760px;margin:0 auto;text-align:center;padding:36px 26px;background:#fff;border:2px solid #111;border-radius:4px;box-shadow:6px 6px 0 #111}
-.testimonial-mark{font:800 64px/1 Georgia,serif;color:#F21863;height:48px}
-.testimonial-empty h3{font:800 clamp(20px,3vw,28px)/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:10px 0}
-.testimonial-empty p{max-width:540px;margin:0 auto 20px;color:#55545A;font:13px/1.7 'DM Sans',sans-serif}
-@media(max-width:560px){.faq-item{padding-inline:14px}.faq-item summary{font-size:14px}.testimonial-empty{padding:28px 18px}}
-
+@media(max-width:390px){.how-grid{grid-template-columns:1fr}.why{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 <header class="wrap nav">
- <a class="brand" href="#home">DIGITAL<small>MEMORY</small></a>
- <nav class="navlinks">
-  <a href="#grid">Digital Wall</a>
-  <a href="#how">How It Works</a>
-  <a href="#about">About</a>
-  <a href="#faq">FAQ</a>
-  <a href="#testimonials">Testimonials</a>
- </nav>
- <a class="btn btn-bright" href="#grid">EXPLORE THE WALL ↗</a>
+  <a class="brand" href="#home" aria-label="Digital Memory home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>Digital Memory</span>
+  </a>
+  <nav class="navlinks" aria-label="Main navigation">
+    <a href="#grid">Digital Wall</a><a href="#how">How It Works</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn" href="#grid">Explore the Digital Wall <span aria-hidden="true">→</span></a>
 </header>
 
-<main>
-<section class="wrap home-intro" id="home">
- <div class="eyebrow">A living digital memory wall</div>
- <h1>YOUR STORY. <span class="gradient">YOUR SPACE.</span></h1>
- <p class="tagline">Make an advertisement. Make a memory.</p>
- <p class="home-copy">A shared digital wall for people, creators, businesses and brands. Choose a square and give your story a place.</p>
+<main id="home">
+<section class="wrap hero">
+  <div>
+    <h1>Turn one square into <span class="gradient">permanent visibility feature,</span> your logo, link or launch alongside real stories.</h1>
+    <p class="tagline">Make an advertisement. Make a memory.</p>
+    <p class="hero-copy">A shared digital wall for people, creators, startups and brands. Choose a square, add your video or destination link, and become part of a growing collection of real stories.</p>
+    <div class="hero-cta"><a class="btn" href="#grid">Claim a Square on the Digital Wall →</a><span class="hero-note">No sign-in required.</span></div>
+  </div>
+  <div class="hero-art" aria-label="A colourful mosaic wall of digital squares">
+    <div class="wall-ribbon" aria-hidden="true">
+      <span></span><span></span><span class="photo">▶</span><span></span><span></span><span></span><span></span><span class="photo">✦</span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span class="photo">▶</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span class="photo">✦</span><span></span><span></span><span></span><span></span><span></span><span></span><span class="photo">▶</span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="art-caption">One square. One story. A lasting place.</div>
+  </div>
 </section>
 
-<section class="section mosaic-section" id="grid">
- <div class="wrap">
-  <div class="wall-heading">
-   <div>
-    <div class="eyebrow">Explore the wall</div>
-    <h2 class="wall-title">THE MEMORY WALL</h2>
-   </div>
-   <p>Select an available square to view its details and participation fee. More squares open automatically as the collection grows.</p>
-  </div>
-
-  <div class="grid-shell">
-   <div class="grid-top">
-    <div>
-     <h3>DIGITAL MEMORY</h3>
-     <p>Every square holds a piece of a story.</p>
-    </div>
-    <div class="counter">
-     <strong id="gridCount">0 / 1,000</strong>
-     <span id="gridLabel">Explore the digital wall</span>
-    </div>
-   </div>
-
-   <div class="progress"><span id="gridProgress"></span></div>
-
-   <div class="controls">
-    <input id="gridSearch" type="search" placeholder="Search square number…" aria-label="Search squares">
-    <select id="gridFilter" aria-label="Filter squares">
-     <option value="all">All squares</option>
-     <option value="available">Available</option>
-     <option value="occupied">Occupied</option>
-    </select>
-   </div>
-
-   <div class="legend">
-    <span><i class="swatch" style="background:#ff4e9b"></i> Available</span>
-    <span><i class="swatch" style="background:#596078"></i> Unavailable</span>
-   </div>
-
-   <div class="grid-viewport">
-    <div id="capsuleGrid" class="capsule-grid" aria-label="Interactive digital memory wall"></div>
-   </div>
-
-   <div class="grid-bottom">
-    <span id="gridHint">Choose an available square to view its participation details.</span>
-    <span id="expansionStatus">1,000-square collection</span>
-   </div>
-  </div>
- </div>
+<section class="wrap stats" aria-label="Digital Memory highlights">
+  <div class="stat"><span class="stat-icon">▦</span><div><strong>1,000,000 Squares</strong><small>A shared digital canvas</small></div></div>
+  <div class="stat"><span class="stat-icon">♧</span><div><strong>For Everyone</strong><small>Individuals, creators, startups &amp; brands</small></div></div>
+  <div class="stat"><span class="stat-icon">∞</span><div><strong>A Lasting Presence</strong><small>Showcase, promote or launch your story</small></div></div>
 </section>
 
-<section class="section" id="how">
- <div class="wrap">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">Simple by design</div>
-    <h2 class="section-title">HOW IT <span class="gradient">WORKS.</span></h2>
-   </div>
-   <p>Choose your space, share your story and become part of the Digital Memory wall.</p>
+<section class="wall-section" id="grid">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">Explore the wall</div>
+      <h2>The Digital Wall</h2>
+      <p>A growing mosaic of people, creators, startups and brands — one square at a time.</p>
+    </div>
+    <div class="grid-shell">
+      <div class="grid-top">
+        <div><h3>Find your square</h3><p>Select a single square or choose a larger rectangular advertising area.</p></div>
+        <div class="counter"><strong id="gridCount">Loading…</strong><span id="gridLabel">Live square availability</span></div>
+      </div>
+      <div class="progress"><span id="gridProgress"></span></div>
+      <div class="controls">
+        <select id="gridFilter" aria-label="Filter squares">
+          <option value="all">All Squares</option><option value="available">Available</option><option value="occupied">Occupied</option>
+        </select>
+        <input id="gridSearch" type="search" placeholder="Go to square (1–1,000,000)" aria-label="Search square number">
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#20cbb2"></i>Available</span>
+        <span><i class="swatch" style="background:#8b45e8"></i>Occupied</span>
+      </div>
+      <div class="selection-tools" aria-label="Square selection options">
+        <span class="tool-label">SELECT AREA:</span>
+        <button type="button" class="active" data-select-mode="single">Single square</button>
+        <button type="button" data-select-mode="2x2">2 × 2</button>
+        <button type="button" data-select-mode="3x3">3 × 3</button>
+        <button type="button" data-select-mode="4x4">4 × 4</button>
+        <button type="button" data-select-mode="custom">Custom drag</button>
+        <button type="button" id="clearSelection">Clear</button>
+      </div>
+      <div class="grid-viewport"><div id="capsuleGrid" class="capsule-grid" aria-label="Interactive digital memory wall"></div></div>
+      <div class="selection-summary">
+        <div><strong id="selectionCount">0 squares selected</strong><small id="selectionHelp">Click one available square to open its booking path. For multiple squares, choose a preset block or Custom drag, then review your selection.</small></div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="selection-price" id="selectionPrice">₹0</span><button type="button" id="reviewSelection" disabled>Review selection</button></div>
+      </div>
+      <div class="grid-bottom"><span id="gridHint">Loading live availability…</span><span id="expansionStatus">Digital Memory wall</span></div>
+    </div>
   </div>
+</section>
 
+<section class="wrap section" id="how">
+  <div class="section-heading"><div class="eyebrow">Simple to join</div><h2>How It Works</h2><p>Five simple steps to put your story on the wall.</p></div>
   <div class="how-grid">
-   <article class="how-card">
-    <div class="step-number">01</div>
-    <h3>Choose your square</h3>
-    <p>Explore the wall and select an available square for your moment.</p>
-   </article>
-   <article class="how-card">
-    <div class="step-number">02</div>
-    <h3>Share your moment</h3>
-    <p>Submit a short video of up to five seconds or your destination link.</p>
-   </article>
-   <article class="how-card">
-    <div class="step-number">03</div>
-    <h3>Published immediately</h3>
-    <p>Your entry appears on the wall after submission. Inappropriate content may be removed later under the content guidelines.</p>
-   </article>
-   <article class="how-card">
-    <div class="step-number">04</div>
-    <h3>Share your place</h3>
-    <p>Your square becomes part of the growing Digital Memory collection.</p>
-   </article>
+    <article class="how-card"><div class="step-number">01</div><h3>Select a Square</h3><p>Choose an available square on the Digital Wall.</p></article>
+    <article class="how-card"><div class="step-number">02</div><h3>Share Your Content</h3><p>Upload a short video of up to 5 seconds, add a destination link, or both.</p></article>
+    <article class="how-card"><div class="step-number">03</div><h3>Pay Securely</h3><p>Complete the secure payment to book your selected square.</p></article>
+    <article class="how-card"><div class="step-number">04</div><h3>Review</h3><p>Your submission is reviewed for suitability within 2 business days.</p></article>
+    <article class="how-card"><div class="step-number">05</div><h3>Publish</h3><p>Your approved square becomes part of the Digital Wall.</p></article>
   </div>
- </div>
 </section>
 
-<section class="section faq-section" id="faq">
- <div class="wrap">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">A few helpful answers</div>
-    <h2 class="section-title">FREQUENTLY <span class="gradient">ASKED.</span></h2>
-   </div>
-   <p>Everything you need to know before adding your square to Digital Memory.</p>
+<section class="wrap" id="pricing" style="padding:0 0 58px">
+  <div class="why">
+    <h2>Why Digital Memory?</h2>
+    <div class="why-item"><strong>◉ Visibility</strong><span>Give your story a place on a shared wall.</span></div>
+    <div class="why-item"><strong>▱ Storytelling</strong><span>Showcase what matters to you.</span></div>
+    <div class="why-item"><strong>↗ Launch</strong><span>Announce, promote or build buzz.</span></div>
+    <div class="why-item"><strong>◇ Permanence</strong><span>A lasting spot on a shared digital canvas.</span></div>
   </div>
-  <div class="faq-list">
-   <details class="faq-item">
-    <summary>What is Digital Memory?</summary>
-    <p>Digital Memory is a shared digital wall where people, creators, businesses and brands can reserve a square and share a short video, a destination link, or both.</p>
-   </details>
-   <details class="faq-item">
-    <summary>How much does one square cost?</summary>
-    <p>The participation fee is ₹199 per square. The fee is shown when you select an available square; it is not displayed on the homepage.</p>
-   </details>
-   <details class="faq-item">
-    <summary>What can I submit?</summary>
-    <p>You can submit a short video of up to five seconds, a website or destination link, or both. Video uploads must be no larger than 50 MB and use an accepted format shown in the submission form.</p>
-   </details>
-   <details class="faq-item">
-    <summary>When will my submission appear?</summary>
-    <p>Your entry is published after you successfully submit the required details and content.</p>
-   </details>
-   <details class="faq-item">
-    <summary>How long do I have to submit my content after payment?</summary>
-    <p>You have eight hours after successful payment to complete your submission. If you do not submit within that period, the square is released and the payment is not refunded.</p>
-   </details>
-   <details class="faq-item">
-    <summary>Can I edit or replace my submission after uploading?</summary>
-    <p>No. Once submitted, the content cannot be changed or replaced. Please review your details and files carefully before submitting.</p>
-   </details>
-   <details class="faq-item">
-    <summary>What happens if my content is inappropriate?</summary>
-    <p>Vulgar or inappropriate content is not allowed. Digital Memory may remove content that violates its content guidelines. No refund or replacement is provided for removed content.</p>
-   </details>
-   <details class="faq-item">
-    <summary>Are payments refundable?</summary>
-    <p>Payments are not refundable if you miss the eight-hour submission window or if submitted content is removed for violating the content guidelines. Please review the Refund Policy before booking.</p>
-   </details>
-   <details class="faq-item">
-    <summary>Can people outside India participate?</summary>
-    <p>Digital Memory is intended for a global audience. Available payment methods depend on the payment options enabled for your checkout and your location.</p>
-   </details>
-  </div>
- </div>
 </section>
 
-<section class="section testimonials-section" id="testimonials">
- <div class="wrap">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">Real voices, shared memories</div>
-    <h2 class="section-title">THE WALL, <span class="gradient">IN THEIR WORDS.</span></h2>
-   </div>
-   <p>As the Digital Memory community grows, this is where genuine participant experiences will be shared.</p>
+<section class="wrap section" id="faq">
+  <div class="section-heading"><div class="eyebrow">Need to know</div><h2>Frequently Asked Questions</h2></div>
+  <div class="faq">
+    <details><summary>Do I need to create an account?</summary><p>No. You can select a square and complete the booking without signing in.</p></details>
+    <details><summary>What can I add to my square?</summary><p>You can submit a short video of up to 5 seconds, a destination link, or both, subject to the submission rules.</p></details>
+    <details><summary>When will my square appear?</summary><p>Submissions are reviewed for suitability. Approved submissions are published according to the Digital Memory review process.</p></details>
   </div>
-  <div class="testimonial-empty">
-   <div class="testimonial-mark" aria-hidden="true">“</div>
-   <h3>Be one of the first voices on the wall.</h3>
-   <p>We’ll feature real feedback from participants here—with their permission. No made-up reviews, just genuine stories.</p>
-   <a class="btn btn-bright" href="#grid">EXPLORE THE WALL ↗</a>
-  </div>
- </div>
-</section>
-
-<section class="history" id="about">
- <div class="wrap history-inner">
-  <div class="eyebrow">More than a digital advertisement</div>
-  <h2 class="section-title">A SMALL SPACE.<br><span class="gradient">A LASTING STORY.</span></h2>
-  <p>Digital Memory brings together personal milestones, creative work, businesses, ideas and brands in one shared digital wall. Each square represents a story worth preserving.</p>
-  <div class="quote">“Make an advertisement. Make a memory.”</div>
- </div>
-</section>
-
-<section class="cta">
- <div class="wrap">
-  <div class="eyebrow" style="color:white;justify-content:center">Your story deserves a place</div>
-  <h2>YOUR STORY.<br>YOUR SPACE.<br>YOUR MEMORY.</h2>
-  <p>Be part of the Digital Memory wall.</p>
-  <a class="btn" href="#grid">EXPLORE THE WALL ↗</a>
- </div>
 </section>
 </main>
 
 <footer class="wrap footer">
- <span>© Digital Memory · A growing digital memory wall.</span>
- <div class="footer-links">
-  <a href="terms.html">Terms</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="refunds.html">Refunds</a>
-  <a href="content-guidelines.html">Content Guidelines</a>
-  <a href="archive-policy.html">Archive Policy</a>
- </div>
+  <span>© Digital Memory · Make an advertisement. Make a memory.</span>
+  <div class="footer-links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="content-guidelines.html">Content Guidelines</a><a href="archive-policy.html">Archive Policy</a></div>
 </footer>
 
 <div class="modal" id="squareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-card">
-  <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
-  <div class="modal-kicker">YOUR PLACE ON THE WALL</div>
-  <h3 id="modalTitle">Square #1</h3>
-  <p id="modalText">Choose this square to view its participation details.</p>
-  <div class="modal-actions">
-   <button class="btn btn-bright" id="squareAction" type="button">Continue · ₹199</button>
-   <button class="pill" id="modalDismiss" type="button">Keep exploring</button>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+    <div class="modal-kicker">YOUR PLACE ON THE WALL</div>
+    <h3 id="modalTitle">Square #1</h3>
+    <p id="modalText">Choose this square to view its participation details.</p>
+    <div class="modal-actions"><button class="btn" id="squareAction" type="button">Continue</button><button class="pill" id="modalDismiss" type="button">Keep exploring</button></div>
+    <div id="contentPanel" hidden></div>
+    <p class="notice" id="modalNotice">The participation fee is shown for available squares.</p>
   </div>
-  <div id="contentPanel" hidden></div>
-  <p class="notice" id="modalNotice">The participation fee is shown for available squares.</p>
- </div>
 </div>
 
-<!-- Supabase JS client: use your project's URL and public publishable/anon key below. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
@@ -521,7 +298,9 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
 
   const INITIAL_SQUARES = 1000;
   const MAX_SQUARES = 2000;
-  const PRICE = 199;
+  const PRICE = 99;
+  // Private squares: never expose these as available or allow public selection.
+  const PRIVATE_RESERVED_SQUARES = new Set([8, 5, 13, 25, 35, 88, 33, 98, 56, 31, 44, 18, 10, 50, 64]);
 
   const colors = [
     "art-pink", "art-orange", "art-purple",
@@ -536,6 +315,11 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
   let currentSubmissionId = null;
   let currentSubmissionToken = null;
   let paymentInProgress = false;
+  let selectedSquares = new Set();
+  let selectionMode = "single";
+  let dragStartSquare = null;
+  let isDraggingSelection = false;
+  const GRID_COLUMNS_DESKTOP = 40;
 
   function setBookingStatus(message) {
     modalNotice.textContent = message;
@@ -568,21 +352,22 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
         <input id="participantEmail" name="email" type="email" maxlength="254" required autocomplete="email">
         <label for="submissionType">What would you like to submit?</label>
         <select id="submissionType" name="submission_type" required>
-          <option value="video">Video</option>
-          <option value="link">Website / destination link</option>
-          <option value="both">Video + link</option>
+          <option value="video">Video only (destination link optional)</option>
+          <option value="link">Destination link only</option>
+          <option value="both">Video + destination link</option>
         </select>
         <div id="videoField">
           <label for="memoryVideo">Video (maximum 50 MB)</label>
           <input id="memoryVideo" name="video" type="file" accept="video/mp4,video/webm,video/quicktime">
-          <div class="field-hint">Accepted formats: MP4, WebM or MOV. Keep the video to 5 seconds.</div>
+          <div class="field-hint">Accepted formats: MP4, WebM or MOV. Maximum duration: 5 seconds. Choose “Video only” to publish the video without a destination link, or “Video + destination link” if you want visitors to be able to open a website.</div>
         </div>
         <div id="linkField" hidden>
           <label for="destinationUrl">Destination URL</label>
           <input id="destinationUrl" name="destination_url" type="url" placeholder="https://example.com">
+          <div class="field-hint">Required for link-only and video + link submissions. Optional when you choose video only.</div>
         </div>
         <div class="policy">
-          By submitting, you confirm your content follows the Digital Memory content guidelines. Your entry is published immediately after submission. Inappropriate or vulgar content may be removed later. No refund or replacement is provided for removed content. If you do not submit within 8 hours after payment, your square is released and no refund is provided.
+          By submitting, you confirm your content follows the Digital Memory content guidelines. Your submission will be reviewed for suitability, with approval targeted within 2 business days. Once uploaded, content cannot be changed and no replacement is offered. Vulgar or inappropriate content may be rejected without a refund. If you do not submit within 8 hours after payment, your square is released and no refund is provided.
         </div>
         <button class="btn btn-bright" id="submitMemoryButton" type="submit">Submit my memory</button>
         <div class="form-status" id="submissionStatus" role="status"></div>
@@ -628,6 +413,24 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
       status.textContent = "Please upload an MP4, WebM or MOV video.";
       return;
     }
+    if (file) {
+      const video = document.createElement("video");
+      video.preload = "metadata";
+      const durationValid = await new Promise((resolve) => {
+        const objectUrl = URL.createObjectURL(file);
+        video.onloadedmetadata = () => {
+          const valid = Number.isFinite(video.duration) && video.duration > 0 && video.duration <= 5.05;
+          URL.revokeObjectURL(objectUrl);
+          resolve(valid);
+        };
+        video.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(false); };
+        video.src = objectUrl;
+      });
+      if (!durationValid) {
+        status.textContent = "Your video must be 5 seconds or shorter.";
+        return;
+      }
+    }
     try {
       submitButton.disabled = true;
       status.textContent = "Preparing your submission…";
@@ -670,7 +473,7 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
       });
       if (error) throw error;
       if (!data || data.success !== true) throw new Error(data?.error || "Submission could not be completed.");
-      status.textContent = "Your memory has been submitted and published. Thank you for being part of Digital Memory!";
+      status.textContent = "Your submission has been received and is awaiting admin review. We aim to review it within 2 business days. Thank you for being part of Digital Memory!";
       submitButton.hidden = true;
       currentSubmissionId = null;
       currentSubmissionToken = null;
@@ -699,6 +502,7 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
   }
 
   function statusOf(number) {
+    if (PRIVATE_RESERVED_SQUARES.has(number)) return "reserved";
     const pixel = pixels.get(number);
     if (!pixel) return "unavailable";
     if (pixel.status === "available") return "available";
@@ -778,17 +582,115 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
     }
   }
 
+  function updateSelectionSummary() {
+    const total = selectedSquares.size;
+    document.getElementById("selectionCount").textContent =
+      total.toLocaleString("en-IN") + (total === 1 ? " square selected" : " squares selected");
+    document.getElementById("selectionPrice").textContent =
+      "₹" + (total * PRICE).toLocaleString("en-IN");
+    document.getElementById("reviewSelection").disabled = total === 0;
+    document.querySelectorAll("#capsuleGrid .square").forEach((tile) => {
+      const number = Number(tile.dataset.number);
+      tile.classList.toggle("selected", selectedSquares.has(number));
+      tile.setAttribute("aria-pressed", selectedSquares.has(number) ? "true" : "false");
+    });
+  }
+
+  function currentGridColumns() {
+    return Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").length);
+  }
+
+  function availableBlock(anchor, width, height) {
+    const cols = currentGridColumns();
+    const startRow = Math.floor((anchor - 1) / cols);
+    const startCol = (anchor - 1) % cols;
+    const block = [];
+    for (let row = 0; row < height; row++) {
+      for (let col = 0; col < width; col++) {
+        const number = (startRow + row) * cols + startCol + col + 1;
+        if (col + startCol >= cols || number > renderLimit || statusOf(number) !== "available") {
+          return null;
+        }
+        block.push(number);
+      }
+    }
+    return block;
+  }
+
+  function setSelectionMode(mode) {
+    selectionMode = mode;
+    document.querySelectorAll("[data-select-mode]").forEach((button) => {
+      button.classList.toggle("active", button.dataset.selectMode === mode);
+    });
+    const help = document.getElementById("selectionHelp");
+    if (mode === "single") help.textContent = "Click an available square to open its booking details.";
+    else if (mode === "custom") help.textContent = "Drag from one available square to another to select a rectangular area.";
+    else help.textContent = "Click an available top-left square to select a " + mode + " block.";
+  }
+
+  function selectBlock(numbers) {
+    if (!numbers || numbers.some((number) => statusOf(number) !== "available")) {
+      document.getElementById("selectionHelp").textContent =
+        "That block crosses an unavailable square or the edge of the visible wall. Choose another starting square.";
+      return;
+    }
+    selectedSquares = new Set(numbers);
+    updateSelectionSummary();
+  }
+
+  function selectCustomRectangle(first, last) {
+    const cols = currentGridColumns();
+    const firstRow = Math.floor((first - 1) / cols);
+    const firstCol = (first - 1) % cols;
+    const lastRow = Math.floor((last - 1) / cols);
+    const lastCol = (last - 1) % cols;
+    const minRow = Math.min(firstRow, lastRow);
+    const maxRow = Math.max(firstRow, lastRow);
+    const minCol = Math.min(firstCol, lastCol);
+    const maxCol = Math.max(firstCol, lastCol);
+    const block = [];
+    for (let row = minRow; row <= maxRow; row++) {
+      for (let col = minCol; col <= maxCol; col++) {
+        const number = row * cols + col + 1;
+        if (number > renderLimit || statusOf(number) !== "available") {
+          document.getElementById("selectionHelp").textContent =
+            "Your rectangle includes an unavailable square. Try a different area.";
+          return;
+        }
+        block.push(number);
+      }
+    }
+    selectedSquares = new Set(block);
+    updateSelectionSummary();
+  }
+
+  function handleSquareSelection(number) {
+    // A normal single-square click goes straight into the existing booking path:
+    // booking details -> Razorpay payment -> post-payment content submission form.
+    if (selectionMode === "single") {
+      selectedSquares = new Set([number]);
+      updateSelectionSummary();
+      openSquare(number);
+      return;
+    }
+    if (selectionMode === "custom") return;
+    const [width, height] = selectionMode.split("x").map(Number);
+    selectBlock(availableBlock(number, width, height));
+  }
+
   function openSquare(number) {
     if (!dataLoaded || statusOf(number) !== "available") return;
 
     activeSquare = number;
+    selectedSquares = new Set([number]);
+    updateSelectionSummary();
     modalTitle.textContent =
-      "Square #" + String(number).padStart(4, "0");
+      "Memory box #" + String(number).padStart(6, "0");
     modalText.textContent =
-      "This square is currently available. The one-time participation fee is ₹" +
+      "This memory box is currently available. The one-time participation fee is ₹" +
       PRICE + ".";
     modalNotice.textContent =
-      "₹199 one-time fee. Your square is held for 15 minutes while you pay. After payment, submit your content within 8 hours or the square is released with no refund. Your entry is published immediately after submission. Inappropriate content may be removed later; no refund or replacement is provided.";
+      "₹99 one-time fee. After payment, submit your content within 8 hours or the square is released with no refund. Your submission is reviewed for suitability within 2 business days. No changes, replacement or refund are offered for rejected content.";
     action.textContent = "Continue · ₹" + PRICE;
     action.disabled = false;
     modal.classList.add("open");
@@ -816,7 +718,7 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
       if (
         query &&
         !String(number).includes(query) &&
-        !("square " + number).includes(query)
+        !("memory box " + number).includes(query)
       ) continue;
 
       const button = document.createElement("button");
@@ -828,12 +730,17 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
       if (status !== "available") {
         button.classList.add(status === "reserved" ? "reserved" : "occupied");
         button.disabled = true;
-        button.setAttribute("aria-label", "Square " + number + " unavailable");
-        button.title = "Square unavailable";
+        button.setAttribute("aria-label", "Memory box " + number + " unavailable");
+        button.title = "Pixel unavailable";
       } else {
         button.setAttribute("aria-label", "Square " + number + " available");
-        button.title = "Square #" + number + " · available";
-        button.addEventListener("click", () => openSquare(number));
+        button.title = "Memory box #" + number + " · available";
+        button.setAttribute("aria-pressed", selectedSquares.has(number) ? "true" : "false");
+        if (selectedSquares.has(number)) button.classList.add("selected");
+        button.addEventListener("click", () => {
+          if (isDraggingSelection) return;
+          handleSquareSelection(number);
+        });
       }
 
       fragment.appendChild(button);
@@ -842,8 +749,7 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
 
     grid.appendChild(fragment);
     count.textContent =
-      shown.toLocaleString("en-IN") + " / " +
-      renderLimit.toLocaleString("en-IN");
+      shown.toLocaleString("en-IN") + " visible / 1,000,000 total";
     label.textContent =
       availableCount.toLocaleString("en-IN") + " available · " +
       unavailableCount.toLocaleString("en-IN") + " unavailable";
@@ -852,10 +758,65 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
     progress.style.width =
       (unavailable / renderLimit * 100) + "%";
 
-    expansionStatus.textContent = renderLimit === MAX_SQUARES
-      ? "Expanded collection · 2,000 squares"
-      : "1,000-square collection";
+    expansionStatus.textContent =
+      "Million-pixel wall · live booking inventory opens in stages";
   }
+
+  document.querySelectorAll("[data-select-mode]").forEach((button) => {
+    button.addEventListener("click", () => setSelectionMode(button.dataset.selectMode));
+  });
+
+  document.getElementById("clearSelection").addEventListener("click", () => {
+    selectedSquares.clear();
+    updateSelectionSummary();
+  });
+
+  grid.addEventListener("pointerdown", (event) => {
+    if (selectionMode !== "custom") return;
+    const tile = event.target.closest(".square");
+    if (!tile || tile.disabled) return;
+    dragStartSquare = Number(tile.dataset.number);
+    isDraggingSelection = true;
+    tile.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  });
+
+  grid.addEventListener("pointerover", (event) => {
+    if (!isDraggingSelection || dragStartSquare === null) return;
+    const tile = event.target.closest(".square");
+    if (!tile || tile.disabled) return;
+    const endSquare = Number(tile.dataset.number);
+    selectCustomRectangle(dragStartSquare, endSquare);
+  });
+
+  function finishCustomDrag() {
+    if (!isDraggingSelection) return;
+    isDraggingSelection = false;
+    dragStartSquare = null;
+  }
+  document.addEventListener("pointerup", finishCustomDrag);
+  document.addEventListener("pointercancel", finishCustomDrag);
+
+  document.getElementById("reviewSelection").addEventListener("click", () => {
+    const total = selectedSquares.size;
+    if (!total) return;
+    if (total === 1) {
+      openSquare([...selectedSquares][0]);
+      return;
+    }
+    // Two or more squares: show the group selection review before any booking/payment.
+    modalTitle.textContent = total.toLocaleString("en-IN") + " squares selected";
+    modalText.textContent =
+      "Your selected advertising area contains " + total.toLocaleString("en-IN") +
+      " adjacent or individually selected squares. The estimated total at the current displayed rate of ₹" +
+      PRICE + " per square is ₹" + (total * PRICE).toLocaleString("en-IN") + ".";
+    modalNotice.textContent =
+      "Group selection preview only. Multi-square checkout must be enabled in the booking backend before payment can be taken. No payment has been initiated.";
+    action.textContent = "Group booking not yet enabled";
+    action.disabled = true;
+    modal.classList.add("open");
+    close.focus();
+  });
 
   action.addEventListener("click", async function () {
     if (activeSquare === null || paymentInProgress) return;
@@ -964,6 +925,5 @@ button,input,select{font-family:'DM Sans',Arial,sans-serif}
   loadPixels();
 })();
 </script>
-
 </body>
 </html>
